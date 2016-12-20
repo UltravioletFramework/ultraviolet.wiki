@@ -3,7 +3,7 @@
 #**[[Ultraviolet]]**
 
   * **Documentation**
-    * [[What is Ultraviolet ?]]
+    + [[What is Ultraviolet ?]]
       * [[Known Issues]]
       * [[Contributing]]
     * [[Overview]]
