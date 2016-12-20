@@ -1,0 +1,103 @@
+== Downloads ==
+{{Downloads}}
+
+== Navigation ==
+
+* [[Sample Projects]]
+** Previous: [[Sample 6 - Rendering Text]]
+** Next: [[Sample 8 - Playing Sound Effects]]
+
+== Overview ==
+
+This sample demonstrates how to use Ultraviolet's audio subsystem to load and play streaming music files in {{Code|.mp3}} or {{Code|.ogg}} format.
+
+== Loading Music ==
+
+Loading music files follows the same pattern as all of the content we've loaded in previous samples. We start by creating a directory under {{Code|Content}}, in this case called {{Code|Songs}}, and adding our music file to our project at this location. The music file used by this sample project is {{Code|Deep Haze.ogg}}, made available under a Creative Commons license by Kevin MacLeod (http://incompetech.com/).
+
+Once we've added our music file to our project, we can create an asset library class:
+
+<source lang="csharp">
+public static class GlobalSongID
+{
+    public static readonly AssetID DeepHaze;
+}
+</source>
+
+And add the content to our global manifest:
+
+<source lang="xml">
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentManifest Name="Global">
+  <!-- ... -->
+  <ContentGroup Name="Songs" Directory="Songs" Type="TwistedLogik.Ultraviolet.Audio.Song">
+    <Asset Name="DeepHaze">Deep Haze</Asset>
+  </ContentGroup>
+</ContentManifest>
+</source>
+
+And populate our new asset library from the manifest:
+
+<source lang="csharp">
+private void LoadContentManifests()
+{
+    // ...
+    uvContent.Manifests["Global"]["Songs"].PopulateAssetLibrary(typeof(GlobalSongID));
+    // ...
+}
+</source>
+
+== Playing the Song ==
+
+Music resources are represented by the {{Code|Song}} class found in {{Code|TwistedLogik.Ultraviolet.Audio}}. In order to ''play'' music, though, you need an instance of the {{Code|SongPlayer}} class. A {{Code|SongPlayer}} is somewhat analogous to the {{Code|SpriteAnimationController}} class we saw in [[Sample 5 - Rendering Sprites|Sample 5]]: it encapsulates the playback state of a song and exposes functionality allowing us to manipulate that state.
+
+We'll load our {{Code|Song}} and create an instance of {{Code|SongPlayer}} in {{Code|OnLoadingContent()}}, as usual.
+
+<source lang="csharp">
+protected override void OnLoadingContent()
+{
+    // ...
+
+    this.song       = this.content.Load<Song>(GlobalSongID.DeepHaze);
+    this.songPlayer = SongPlayer.Create();
+
+    // ...
+}
+
+// ...
+
+private Song song;
+private SongPlayer songPlayer;
+</source>
+
+The {{Code|SongPlayer}} class provides {{Code|Play()}}, {{Code|Stop()}}, {{Code|Pause()}}, and {{Code|Resume()}} methods for controlling the song's playback state. You can also use it to adjust pitch, pan, and volume, and to query for properties like the current playback position or the length of the song being played. For the purposes of this sample, we'll go ahead and tell the player to play the song immediately after loading it.
+
+<source lang="csharp">
+protected override void OnLoadingContent()
+{
+    // ...
+
+    this.song       = this.content.Load<Song>(GlobalSongID.DeepHaze);
+    this.songPlayer = SongPlayer.Create();
+    this.songPlayer.Play(this.song);
+
+    // ...
+}
+</source>
+
+We'll also need to call {{Code|Update()}} on our player every frame to ensure that any time-dependent playback effects are correctly updated.
+
+<source lang="csharp">
+protected override void OnUpdating(UltravioletTime time)
+{
+    songPlayer.Update(time);
+
+    // ...
+}
+</source>
+
+== Result ==
+
+When run, the sample program will play music through the system's default audio device. The song will play once, then stop. Basic attribution and playback information is rendered to the screen using techniques described in previous sample projects.
+
+[[File:Sample7_Figure1.jpg|Figure 1]]
