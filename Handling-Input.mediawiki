@@ -1,0 +1,163 @@
+== Downloads ==
+{{Downloads}}
+
+== Navigation ==
+
+* [[Sample Projects]]
+** Previous: [[Sample 1 - Creating an Ultraviolet Application]]
+** Next: [[Sample 3 - Rendering Geometry]]
+
+== Overview ==
+
+One of the most basic things that any application must do is handle user input. The Ultraviolet Framework supports a number of input devices and provides functionality for binding input states to specific actions through use of the {{Code|InputActionCollection}} class. This sample demonstrates how to create a basic framework for input handling in an Ultraviolet application.
+
+== Creating an Action Collection ==
+
+To begin processing user input, the first thing we must do is create an action collection. This object contains all of the actions that our application can perform in response to user input, and also provides a means by which to bind those actions to particular states on an input device.
+
+<source lang="csharp">
+public class GameInputActions : InputActionCollection
+{
+    public GameInputActions(UltravioletContext uv) : base(uv) { }
+}
+</source>
+
+The {{Code|InputActionCollection}} class derives from {{Code|UltravioletResource}}, which means that it must receive an instance of {{Code|UltravioletContext}} through its constructor. This is a pattern which is repeated throughout the Ultraviolet Framework.
+
+== Defining Input Actions ==
+
+An input action is any event which takes place in response to user input: move character forward, turn character, jump, and so forth. For this sample, we'll define a simple action which closes the application. We do so by adding a public property of type {{Code|InputAction}} to our {{Code|GameInputActions}} class&mdash;in this case, we'll call it {{Code|ExitApplication}}.
+
+<source lang="csharp">
+public InputAction ExitApplication
+{
+    get;
+    private set;
+}
+</source>
+
+We will need to register this new action with the collection. To do this, we override the {{Code|InputActionCollection}} class' virtual {{Code|OnCreatingActions()}} method and call the {{Code|CreateAction()}} method.
+
+<source lang="csharp">
+protected override void OnCreatingActions()
+{
+    ExitApplication = CreateAction("EXIT_APPLICATION");
+ 
+    base.OnCreatingActions();
+}
+</source>
+
+The string provided to {{Code|CreateAction()}}&mdash;in this case, {{Code|EXIT_APPLICATION}}&mdash;must uniquely identify the action. It is used when serializing input actions (as we will see later).
+
+We must also tell the action collection what the action's default binding should be, in the event that it cannot read serialized bindings from disk (for example, when running a game for the first time). To do this, we override the {{Code|OnResetting()}} method and use the {{Code|CreateKeyboardBinding()}} method to set the action's primary binding.
+
+<source lang="csharp">
+protected override void OnResetting()
+{
+    ExitApplication.Primary = CreateKeyboardBinding(Key.Escape);
+ 
+    base.OnResetting();
+}
+</source>
+
+This will cause the {{Code|ExitApplication}} action to be invoked whenever the user presses the {{Code|Esc}} key on the keyboard. 
+
+In addition to the ''primary'' binding, each input action can also have a ''secondary'' binding. Both bindings will invoke the action when their corresponding input states are activated.
+
+== Associating Actions with the Ultraviolet Context ==
+
+We've created our input binding collection, but as of yet we have no way to access these bindings within our application code. 
+
+We'll expose our bindings through an extension method on the {{Code|IUltravioletInput}} interface:
+
+<source lang="csharp">
+public static class IUltravioletInputExtensions
+{
+    public static GameInputActions GetActions(this IUltravioletInput @this)
+    {
+        return actions;
+    }
+
+    private static readonly UltravioletSingleton<GameInputActions> actions =
+        InputActionCollection.CreateSingleton<GameInputActions>();
+}
+</source>
+
+By wrapping our action collection in an instance of the {{Code|UltravioletSingleton}} class, we ensure that the lifetime of our collection object corresponds to the lifetime of the Ultraviolet context. If the context is destroyed, so is our collection. If a new context is then created, a new instance of our collection will also be created.
+
+== Responding to Actions ==
+
+Now that we've provided a way to access our action collection, we can update our application logic to respond to our input actions.
+
+In the source file that contains our {{Code|Game}} class, we need to add a {{Code|using}} statement which references our {{Code|Input}} namespace. This will bring in the extension method we created previously.
+
+<source lang="csharp">
+using UltravioletSample.Input;
+</source>
+
+Then we create an override of the {{Code|UltravioletApplication}} class' virtual {{Code|OnUpdating()}} method. Within this method, we can check to see whether our input action's corresponding input buttons have been pressed, and if so, we can respond appropriately.
+
+<source lang="csharp">
+protected override void OnUpdating(UltravioletTime time)
+{
+    if (Ultraviolet.GetInput().GetActions().ExitApplication.IsPressed())
+    {
+        Exit();
+    }
+    base.OnUpdating(time);
+}
+</source>
+
+Now when we run the application and press the {{Code|Esc}} key on the keyboard, the application will exit.
+
+== Serializing Actions ==
+
+This sample uses our action's default input binding.  However, it is possible for an action's bindings to change during the execution of your application—for example, if you allow your users to rebind them to suit their own preferences. Because of this, we need to save our actions to disk before exiting the application, and load them again when the application starts.
+
+We'll create two new methods in our {{Code|Game}} class, {{Code|LoadInputBindings()}} and {{Code|SaveInputBindings()}}. These methods will employ the {{Code|GetRoamingApplicationSettingsDirectory()}} method provided by {{Code|UltravioletApplication}}, which provides the location of a directory where the application can save user-specific configuration data.
+
+<source lang="csharp">
+protected void LoadInputBindings()
+{
+    var inputBindingsPath = Path.Combine(GetRoamingApplicationSettingsDirectory(), "InputBindings.xml");
+    Ultraviolet.GetInput().GetActions().Load(inputBindingsPath, throwIfNotFound: false);
+}
+  
+protected void SaveInputBindings()
+{
+    var inputBindingsPath = Path.Combine(GetRoamingApplicationSettingsDirectory(), "InputBindings.xml");
+    Ultraviolet.GetInput().GetActions().Save(inputBindingsPath);
+}
+</source>
+
+Note that {{Code|LoadInputBindings()}} sets the {{Code|throwIfNotFound}} parameter of {{Code|Load()}} to {{Code|false}}. This ensures that the application does not throw an exception if there is no saved input binding data.
+
+Now that we have methods for loading and saving our input bindings, we need somewhere to call them. First, to load the bindings, we'll create an override of the {{Code|OnLoadingContent()}} method.
+
+<source lang="csharp">
+protected override void OnLoadingContent()
+{
+     LoadInputBindings();
+ 
+     base.OnLoadingContent();
+}
+</source>
+
+This method is where an Ultraviolet application loads its content assets, which we'll come to in a later sample. This also makes it a good place to load other files and perform any initialization steps which require the Ultraviolet context to be fully initialized.
+
+To save the bindings, we'll override the {{Code|OnShutdown()}} method. This method is called just before the Ultraviolet context is destroyed, which will happen just before the application closes.
+
+<source lang="csharp">
+protected override void OnShutdown()
+{
+    SaveInputBindings();
+  
+    base.OnShutdown();
+}
+</source>
+
+The input bindings associated with our game's input actions will now be loaded from {{Code|InputBindings.xml}} whenever the application is opened, and saved to that file whenever the application is closed. You can examine the resulting file yourself after you've run the sample application at least once; on Windows, it will be saved to the path {{Code|%AppData%/TwistedLogik/Sample Application 2/InputBindings.xml}}.
+
+== Result ==
+
+The resulting application will produce the same output as [[Sample 1 - Creating an Ultraviolet Application|Sample 1]]. However, pressing the {{Code|Esc}} key on the keyboard will now cause the application to exit.
