@@ -23,7 +23,7 @@
       * [[Game Pads]]
       * [[Ultraviolet Presentation Foundation]]
       * [[Ultraviolet Presentation Foundation (Advanced)]]
-    * [[Advanced Topics]]
+  * [[Advanced Topics]]
       * [[Data]]
         * [[Data object registries]]
       * [[Content]]
