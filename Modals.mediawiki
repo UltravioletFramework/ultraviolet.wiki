@@ -1,0 +1,42 @@
+== Overview ==
+
+Ultraviolet Framework 1.3 adds support for the creation of modal dialog boxes.
+
+== Creating a Modal ==
+
+New modal dialogs must inherit from the {{Code|Modal}} abstract class found in the {{Code|TwistedLogik.Ultraviolet.UI.Presentation}} namespace. Each modal is associated with an instance of {{Code|UIScreen}}; the screen's view defines the layout of the modal. The {{Code|Modal}} class requires that this screen be exposed by implementing the abstract {{Code|Screen}} property.
+
+<source lang="csharp">
+public partial class MyModal : Modal
+{
+    public MyModal()
+    {
+        screen = new MyModalScreen();
+    }
+
+    public override UIScreen Screen
+    {
+        get { return screen; }
+    }
+
+    private readonly UIScreen screen;
+}
+</source>
+
+Every modal has an associated value called its ''dialog result'', which is set when the modal is closed. This value, exposed by the {{Code|DialogResult}} property of the modal instance, indicates whether the modal's operation completed successfully, failed, or was cancelled. You can specify a modal's dialog result by closing the modal using its {{Code|Close()}} method, usually from within the view model of the modal's screen.
+
+== Using a Modal ==
+
+A modal is opened using one of the {{Code|ShowDialog()}} or {{Code|ShowDialogAsync()}} static methods defined by the {{Code|Modal}} class. Use {{Code|ShowDialogAsync()}} when you need to respond to the dialog result; it will return a {{Code|ModalTask<Boolean?>}} which will complete when the dialog is closed.
+
+<source lang="csharp">
+Modal.ShowDialogAsync(myModalInstance).ContinueWith(result =>
+{
+    // handle dialog result
+});
+</source>
+
+If you use {{Code|ShowDialog()}}, no {{Code|ModalTask}} is returned, and your code will not be able to respond to the modal's dialog result.
+
+== Example ==
+[[File:ex_modal.gif|Example of modal dialogs]]
