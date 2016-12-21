@@ -49,8 +49,6 @@ Ultraviolet is still in the early stages of its development, and as such it has 
 
 ## Documentation
 
-* [[What is Ultraviolet?]]
-* [[Known Issues]]
 * [[Contributing]]
 * Overview
  * [[Basic Concepts in Ultraviolet]]
