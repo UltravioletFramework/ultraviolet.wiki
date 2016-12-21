@@ -11,4 +11,4 @@ If you encounter errors when attempting to build Ultraviolet Framework Samples.s
 
 * **General Compatibility**
 
-Ultraviolet is still in the early stages of its development, and as such it has not yet been fully tested on a wide range of hardware. If you encounter compatibility issues on your machine, please [register an issue on GitHub] so we can try to address it!
+Ultraviolet is still in the early stages of its development, and as such it has not yet been fully tested on a wide range of hardware. If you encounter compatibility issues on your machine, please [register an issue on GitHub]() so we can try to address it!
