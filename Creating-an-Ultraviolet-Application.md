@@ -13,7 +13,7 @@ Assuming that you want to use the OpenGL implementation of Ultraviolet (which, a
 * **TwistedLogik.Nucleus.dll**: The "core library" containing useful collection classes, extension methods, code contracts, etc.
 * **TwistedLogik.Ultraviolet.dll**: The Ultraviolet Framework core library.
 * **TwistedLogik.Ultraviolet.OpenGL.dll**: The OpenGL implementation of the Ultraviolet Framework.
-* **TwistedLogik.Ultraviolet.BASS.dll**: The default audio subsystem, implemented using the [http://www.un4seen.com/ BASS audio library].
+* **TwistedLogik.Ultraviolet.BASS.dll**: The default audio subsystem, implemented using the [BASS audio library](lhttp://www.un4seen.comnk).
 * **TwistedLogik.Ultraviolet.SDL2.dll**: Ultraviolet's SDL2 bindings.
 
 Several of the assemblies listed above have dependencies on unmanaged libraries which can be found in the ``x86`` and ``x64`` subdirectories of the ``References`` folder. These are:
