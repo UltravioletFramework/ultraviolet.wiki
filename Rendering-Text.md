@@ -1,25 +1,16 @@
-== Downloads ==
-{{Downloads}}
+## Overview
 
-== Navigation ==
+The ability to efficiently render large amounts of text is essential for any game, especially those which have complex user interfaces. This sample describes how to use Ultraviolet's `TextFormatter` and `SpriteFont` classes to format, lay out, and render text.
 
-* [[Sample Projects]]
-** Previous: [[Sample 5 - Rendering Sprites]]
-** Next: [[Sample 7 - Playing Music]]
+## Sprite Fonts
 
-== Overview ==
+Ultraviolet uses the `SpriteFont` class to represent a bitmap font. Every `SpriteFont` consists of four instances of `SpriteFontFace`, one for each supported font style: regular, italic, bold, and bold/italic. A `SpriteFontFace` encapsulates a texture containing the font's glyphs, plus any kerning information which is necessary to correctly display those glyphs.
 
-The ability to efficiently render large amounts of text is essential for any game, especially those which have complex user interfaces. This sample describes how to use Ultraviolet's {{Code|TextFormatter}} and {{Code|SpriteFont}} classes to format, lay out, and render text.
+For this sample, we'll create a new folder under `Content` called `Fonts`, which will hold both our font definition files and our font face textures. This sample uses two fonts: Garamond (represented by `Garamond.xml` and `GaramondTexture.png`) and Segoe UI (represented by `SegoeUI.xml` and `SegoeUITexture.png`). As always, after adding the relevant files to our project, we must ensure that their file properties are correctly set to ensure that they are copied to our output directory.
 
-== Sprite Fonts ==
+The following XML is the content of `Garamond.xml`:
 
-Ultraviolet uses the {{Code|SpriteFont}} class to represent a bitmap font. Every {{Code|SpriteFont}} consists of four instances of {{Code|SpriteFontFace}}, one for each supported font style: regular, italic, bold, and bold/italic. A {{Code|SpriteFontFace}} encapsulates a texture containing the font's glyphs, plus any kerning information which is necessary to correctly display those glyphs.
-
-For this sample, we'll create a new folder under {{Code|Content}} called {{Code|Fonts}}, which will hold both our font definition files and our font face textures. This sample uses two fonts: Garamond (represented by {{Code|Garamond.xml}} and {{Code|GaramondTexture.png}}) and Segoe UI (represented by {{Code|SegoeUI.xml}} and {{Code|SegoeUITexture.png}}). As always, after adding the relevant files to our project, we must ensure that their file properties are correctly set to ensure that they are copied to our output directory.
-
-The following XML is the content of {{Code|Garamond.xml}}:
-
-<source lang="xml">
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <SpriteFont>
   <Face Style="Regular">
@@ -58,37 +49,37 @@ The following XML is the content of {{Code|Garamond.xml}}:
     </Kernings>
   </Face>
 </SpriteFont>
-</source>
+```
 
-This XML specifies that each of the font's four faces comes from a different region of a single texture, {{Code|GaramondTexture}}. Note that if a font fails to define any of its four faces, attempting to use the missing face will cause the Ultraviolet Framework to fall back to using whichever remaining face is the closest match. For example, attempting to use a missing bold italic face will use the bold face instead, if bold is defined.
+This XML specifies that each of the font's four faces comes from a different region of a single texture, `GaramondTexture`. Note that if a font fails to define any of its four faces, attempting to use the missing face will cause the Ultraviolet Framework to fall back to using whichever remaining face is the closest match. For example, attempting to use a missing bold italic face will use the bold face instead, if bold is defined.
 
-Also of note in this file is the kerning information defined by the {{Code|<Kernings>}} element of each face. Kerning specifies how specific pairs of glyphs are aligned relative to each other. If kerning is zero, then characters come one after the other, with no space in between. However, this sometimes produces visually undesirable results, which is why tweaking individual character pairs is sometimes necessary. The {{Code|DefaultAdjustment}} attribute specifies kerning for all character pairs in the face; the {{Code|<Kerning>}} elements allow kerning to be set for specific character pairs.
+Also of note in this file is the kerning information defined by the `<Kernings>` element of each face. Kerning specifies how specific pairs of glyphs are aligned relative to each other. If kerning is zero, then characters come one after the other, with no space in between. However, this sometimes produces visually undesirable results, which is why tweaking individual character pairs is sometimes necessary. The `DefaultAdjustment` attribute specifies kerning for all character pairs in the face; the `<Kerning>` elements allow kerning to be set for specific character pairs.
 
 As in our previous samples, we'll load these fonts by creating an asset library and modifying our global content manifest. In addition to our fonts, we'll also load some simple sprites, which will be used later.
 
-''GlobalFontID.cs''
+_GlobalFontID.cs_
 
-<source lang="csharp">
+```csharp
 public static class GlobalFontID
 {
     public static readonly AssetID Garamond;
     public static readonly AssetID SegoeUI;
 }
-</source>
+```
 
-''GlobalSpriteID.cs''
+_GlobalSpriteID.cs_
 
-<source lang="csharp">
+```csharp
 public static class GlobalSpriteID
 {
     public static readonly AssetID OK;
     public static readonly AssetID Cancel;
 }
-</source>
+```
 
-''Global.manifest''
+_Global.manifest_
 
-<source lang="xml">
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentManifest Name="Global">
   <ContentGroup Name="Fonts" Directory="Fonts" Type="TwistedLogik.Ultraviolet.Graphics.Graphics2D.SpriteFont">
@@ -100,11 +91,11 @@ public static class GlobalSpriteID
     <Asset Name="Cancel">Cancel</Asset>
   </ContentGroup>
 </ContentManifest>
-</source>
+```
 
-''Game.cs''
+_Game.cs_
 
-<source lang="csharp">
+```csharp
 protected override void OnLoadingContent()
 {
     // ...
@@ -130,15 +121,15 @@ private void LoadContentManifests()
 
 private SpriteFont spriteFontGaramond;
 private SpriteFont spriteFontSegoe;
-</source>
+```
 
-== The TextRenderer Class ==
+## The TextRenderer Class
 
-Ultraviolet's {{Code|TwistedLogik.Ultraviolet.Graphics.Graphics2D.Text}} namespace provides a number of classes for manipulating strings of text. Perhaps the most powerful of these is {{Code|TextRenderer}}, which can parse, format, align, lay out, and render text using Ultraviolet's inline formatting commands. 
+Ultraviolet's `TwistedLogik.Ultraviolet.Graphics.Graphics2D.Text` namespace provides a number of classes for manipulating strings of text. Perhaps the most powerful of these is `TextRenderer`, which can parse, format, align, lay out, and render text using Ultraviolet's inline formatting commands. 
 
-To get started with Ultraviolet's text rendering engine, we'll create a new instance of {{Code|TextRenderer}} in {{Code|OnLoadingContent()}}, as well as an instance of {{Code|SpriteBatch}}.
+To get started with Ultraviolet's text rendering engine, we'll create a new instance of `TextRenderer` in `OnLoadingContent()`, as well as an instance of `SpriteBatch`.
 
-<source lang="csharp">
+```csharp
 protected override void OnLoadingContent()
 {
     // ...
@@ -153,11 +144,11 @@ protected override void OnLoadingContent()
 
 private SpriteBatch spriteBatch;
 private TextRenderer textRenderer;
-</source>
+```
 
-This is all you need to begin using {{Code|TextRenderer}} for simple rendering scenarios. You can immediately begin using it inside {{Code|OnDrawing()}}:
+This is all you need to begin using `TextRenderer` for simple rendering scenarios. You can immediately begin using it inside `OnDrawing()`:
 
-<source lang="csharp">
+```csharp
 protected override void OnDrawing(UltravioletTime time)
 {
     spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend);
@@ -169,15 +160,15 @@ protected override void OnDrawing(UltravioletTime time)
 
     base.OnDrawing(time);
 }
-</source>
+```
 
-However, this sample is going to delve into some of the more advanced functionality of {{Code|TextRenderer}}, so we'll remove this code from {{Code|OnDrawing()}} for now.
+However, this sample is going to delve into some of the more advanced functionality of `TextRenderer`, so we'll remove this code from `OnDrawing()` for now.
 
-== Text Alignment ==
+## Text Alignment
 
-To demonstrate the {{Code|TextRenderer}} class' ability to align text, we're going to create a new method, {{Code|DrawAlignedText()}}, and call it from {{Code|OnDrawing()}}.
+To demonstrate the `TextRenderer` class' ability to align text, we're going to create a new method, `DrawAlignedText()`, and call it from `OnDrawing()`.
 
-<source lang="csharp">
+```csharp
 
 protected override void OnDrawing(UltravioletTime time)
 {
@@ -214,34 +205,47 @@ private void DrawAlignedText()
     var settingsBottomRight = new TextLayoutSettings(spriteFontSegoe, width, height, TextFlags.AlignBottom | TextFlags.AlignRight);
     textRenderer.Draw(spriteBatch, "Aligned bottom right", Vector2.Zero, Color.White, settingsBottomRight);
 }
-</source>
+```
 
-Each of the six calls to {{Code|Draw()}} in {{Code|DrawAlignedText()}} draw a string of text in a different part of the screen, as specified by the {{Code|TextFlags}} values passed to each {{Code|TextLayoutSettings}} structure that we create. The {{Code|width}} and {{Code|height}} variables specify the size of the area within which to align the text; this is relative to the position vector passed to {{Code|Draw()}}. In this case, we're using the entire screen as our layout area, but in theory any region could be used.
+Each of the six calls to `Draw()` in `DrawAlignedText()` draw a string of text in a different part of the screen, as specified by the `TextFlags` values passed to each `TextLayoutSettings` structure that we create. The `width` and `height` variables specify the size of the area within which to align the text; this is relative to the position vector passed to `Draw()`. In this case, we're using the entire screen as our layout area, but in theory any region could be used.
 
-== Text Formatting Commands ==
+## Text Formatting Commands
 
-The {{Code|TextRenderer}} class can interpret Ultraviolet's standard text formatting commands, which can be used to dynamically change the style with which a string of text is being rendered. All such commands follow the same format of {{Code|&#124;command_name:arguments&#124;}}, with {{Code|arguments}} being optional for many commands. At time of writing, the following commands are supported:
+The `TextRenderer` class can interpret Ultraviolet's standard text formatting commands, which can be used to dynamically change the style with which a string of text is being rendered. All such commands follow the same format of `|command_name:arguments|`, with `arguments` being optional for many commands. At time of writing, the following commands are supported:
 
-*;{{Code|&#124;c:aarrggbb&#124;}}
-:Changes the color with which the text is being rendered. If {{Code|aarrggbb}} is omitted, the color is reverted to the default.
-*;{{Code|&#124;font:name&#124;}}
-:Changes the font with which the text is being rendered. If {{Code|name}} is omitted, the font is reverted to the default.
-*;{{Code|&#124;b&#124;}}
-:Toggles the bold style on or off.
-*;{{Code|&#124;i&#124;}}
-:Toggles the italic style on or off.
-*;{{Code|&#124;style:name&#124;}}
-:Applies the specified preset style. If {{Code|name}} is omitted, the default style is restored.
-*;{{Code|&#124;icon:name&#124;}}
-:Renders an inline icon.
-*;{{Code|&#124;&#124;}}
-:Renders the pipe (|) character.
+* `|c:aarrggbb|`
 
-Text formatting commands are embedded directly into the string which is being rendered. For example, the string {{Code|"Hello, &#124;c:ffff0000&#124;world&#124;c&#124;!"}} will render {{Code|Hello, world!}} with the word {{Code|world}} drawn in red.
+  Changes the color with which the text is being rendered. If `aarrggbb` is omitted, the color is reverted to the default.
 
-The {{Code|font}}, {{Code|style}}, and {{Code|icon}} commands require that the names passed to these commands first be registered with the instance of {{Code|TextRenderer}} that is drawing the string. In this sample, we do so in the {{Code|OnLoadingContent()}} method, immediately after instantiating the {{Code|TextRenderer}}.
+* `|font:name|`
 
-<source lang="csharp">
+  Changes the font with which the text is being rendered. If `name` is omitted, the font is reverted to the default.
+
+* `|b|`
+
+  Toggles the bold style on or off.
+
+* `|i|`
+
+  Toggles the italic style on or off.
+
+* `|style:name|`
+
+  Applies the specified preset style. If `name` is omitted, the default style is restored.
+
+* `|icon:name|`
+
+  Renders an inline icon.
+
+* `||`
+
+  Renders the pipe (|) character.
+
+Text formatting commands are embedded directly into the string which is being rendered. For example, the string `"Hello, |c:ffff0000|world|c|!"` will render `Hello, world!` with the word `world` drawn in red.
+
+The `font`, `style`, and `icon` commands require that the names passed to these commands first be registered with the instance of `TextRenderer` that is drawing the string. In this sample, we do so in the `OnLoadingContent()` method, immediately after instantiating the `TextRenderer`.
+
+```csharp
 this.textRenderer.RegisterFont("segoe", this.spriteFontSegoe);
 this.textRenderer.RegisterFont("garamond", this.spriteFontGaramond);
 
@@ -253,11 +257,11 @@ var spriteCancel = this.content.Load<Sprite>(GlobalSpriteID.Cancel);
 
 this.textRenderer.RegisterIcon("ok", spriteOK[0]);
 this.textRenderer.RegisterIcon("cancel", spriteCancel[0]);
-</source>
+```
 
-To demonstrate these commands, we'll create a second rendering method called {{Code|DrawColoredAndStyledText()}}.
+To demonstrate these commands, we'll create a second rendering method called `DrawColoredAndStyledText()`.
 
-<source lang="csharp">
+```csharp
 protected override void OnDrawing(UltravioletTime time)
 {
     spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend);
@@ -306,14 +310,14 @@ private void DrawColoredAndStyledText()
 // ...
 
 private readonly TextLayoutResult textLayoutResult = new TextLayoutResult();
-</source>
+```
 
-Note that there is an important difference between this method and {{Code|DrawAlignedText()}}. When we pass a raw string directly to {{Code|TextRenderer.Draw()}}, the text rendering engine must lex the string, parse its formatting commands, and position the resulting text within the specified layout area, ''every single frame''. When dealing with large or complicated strings, this can be very inefficient. Fortunately, the {{Code|TextRenderer}} class allows us to cache the output of any of the text rendering engine's stages, so we can avoid unnecessary recalculations.
+Note that there is an important difference between this method and `DrawAlignedText()`. When we pass a raw string directly to `TextRenderer.Draw()`, the text rendering engine must lex the string, parse its formatting commands, and position the resulting text within the specified layout area, _every single frame_. When dealing with large or complicated strings, this can be very inefficient. Fortunately, the `TextRenderer` class allows us to cache the output of any of the text rendering engine's stages, so we can avoid unnecessary recalculations.
 
-Using the {{Code|CalculateLayout()}} method, the {{Code|DrawColoredAndStyledText()}} method is caching the result of the last stage&mdash;layout&mdash;and only updating it when the size of the screen changes. We can simply pass the resulting {{Code|TextLayoutResult}} object into {{Code|TextRenderer.Draw()}} in the place of our raw string, allowing the rendering engine to skip the steps that we've already performed.
+Using the `CalculateLayout()` method, the `DrawColoredAndStyledText()` method is caching the result of the last stage&mdash;layout&mdash;and only updating it when the size of the screen changes. We can simply pass the resulting `TextLayoutResult` object into `TextRenderer.Draw()` in the place of our raw string, allowing the rendering engine to skip the steps that we've already performed.
 
-== Result ==
+## Result
 
 Running this application will display several blocks of formatted text with various layout settings.
 
-[[File:Sample6_Figure1.jpg|Figure 1]]
+![Sample 1](http://wiki.ultraviolet.tl/images/Sample6_Figure1.jpg)
