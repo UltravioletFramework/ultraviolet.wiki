@@ -59,7 +59,7 @@ textRenderer.RegisterGlyphShader("wavy", new WavyGlyphShader());
 textRenderer.RegisterGlyphShader("rainbow", new RainbowGlyphShader());
 ```
 
-A glyph shader can be activated by inserting the `&#124;shader&#124;` command at the appropriate position within the text.
+A glyph shader can be activated by inserting the `|shader|` command at the appropriate position within the text.
 
 ```csharp
 textRenderer.Draw(spriteBatch, "Hello, world! |shader:wavy|This is a test of |shader:rainbow|glyph shaders|shader|!", Vector2.Zero, Color.White, settings);
