@@ -105,4 +105,4 @@ Finally, we call the `DrawPrimitives()` method. This instructs the graphics devi
 
 With our rendering code in place, our application now produces the expected result: a spinning, colored triangle.
 
-![Figure 1](http://wiki.ultraviolet.tl/images/Sample1_Figure1.jpg)
+![Figure 1](http://wiki.ultraviolet.tl/images/Sample3_Figure1.jpg)
