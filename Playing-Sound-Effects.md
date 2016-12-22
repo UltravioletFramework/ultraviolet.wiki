@@ -1,32 +1,23 @@
-== Downloads ==
-{{Downloads}}
+## Overview
 
-== Navigation ==
+This sample demonstrates how to use Ultraviolet's audio subsystem to load and play sound effect files in `.wav` format.
 
-* [[Sample Projects]]
-** Previous: [[Sample 7 - Playing Music]]
-** Next: [[Sample 9 - Managing State with UI Screens]]
+## Loading Sound Effects
 
-== Overview ==
+We follow the same pattern as always, creating a directory called `SoundEffects` under `Content` and adding our sample asset, `grenade.wav`.
 
-This sample demonstrates how to use Ultraviolet's audio subsystem to load and play sound effect files in {{Code|.wav}} format.
+Our new asset library is `GlobalSoundEffectID`:
 
-== Loading Sound Effects ==
-
-We follow the same pattern as always, creating a directory called {{Code|SoundEffects}} under {{Code|Content}} and adding our sample asset, {{Code|grenade.wav}}.
-
-Our new asset library is {{Code|GlobalSoundEffectID}}:
-
-<source lang="csharp">
+```csharp
 public static class GlobalSoundEffectID
 {
     public static readonly AssetID Explosion;
 }
-</source>
+```
 
 We update our manifest accordingly:
 
-<source lang="xml">
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentManifest Name="Global">
   <!-- additional content here -->
@@ -34,26 +25,26 @@ We update our manifest accordingly:
     <Asset Name="Explosion">grenade</Asset>
   </ContentGroup>
 </ContentManifest>
-</source>
+```
 
 And we populate our new asset library from the manifest:
 
-<source lang="csharp">
+```csharp
 private void LoadContentManifests()
 {
     // ...
     uvContent.Manifests["Global"]["SoundEffects"].PopulateAssetLibrary(typeof(GlobalSoundEffectID));
     // ...
 }
-</source>
+```
 
-== Playing the Sound Effect ==
+## Playing the Sound Effect
 
-Playing sound effects is very similar to playing music. The sound effect resource itself is represented by an instance of the {{Code|SoundEffect}} class, while the {{Code|SoundEffectPlayer}} class is responsible for managing playback of the sound effect. However, while music is streamed from disk, sound effects are loaded entirely into memory. This makes them most suitable for short effects that are played many times.
+Playing sound effects is very similar to playing music. The sound effect resource itself is represented by an instance of the `SoundEffect` class, while the `SoundEffectPlayer` class is responsible for managing playback of the sound effect. However, while music is streamed from disk, sound effects are loaded entirely into memory. This makes them most suitable for short effects that are played many times.
 
-In this sample, we'll create multiple instances of {{Code|SoundEffectPlayer}} to demonstrate simultaneous sound playback on multiple channels. 
+In this sample, we'll create multiple instances of `SoundEffectPlayer` to demonstrate simultaneous sound playback on multiple channels. 
 
-<source lang="csharp">
+```csharp
 protected override void OnLoadingContent()
 {
     // ....
@@ -71,11 +62,11 @@ protected override void OnLoadingContent()
 
 private SoundEffect soundEffect;
 private readonly SoundEffectPlayer[] soundEffectPlayers = new SoundEffectPlayer[8];
-</source>
+```
 
-We don't want to just play the sound effects right away, like we did with music; instead, we'll give the user some control over it by updating {{Code|OnUpdating()}} to respond to keyboard input. We also need to be sure that we call {{Code|Update()}} on our {{Code|SoundEffectPlayer}} instances every frame, just like we did with {{Code|SongPlayer}}.
+We don't want to just play the sound effects right away, like we did with music; instead, we'll give the user some control over it by updating `OnUpdating()` to respond to keyboard input. We also need to be sure that we call `Update()` on our `SoundEffectPlayer` instances every frame, just like we did with `SongPlayer`.
 
-<source lang="csharp">
+```csharp
 protected override void OnUpdating(UltravioletTime time)
 {
     foreach (var soundEffectPlayer in soundEffectPlayers)
@@ -102,10 +93,10 @@ protected override void OnUpdating(UltravioletTime time)
 
     // ...
 }
-</source>
+```
 
-== Result ==
+## Result
 
 The resulting application will play an explosion sound effect on different sound channels when number keys 1-8 are pressed by the user. Basic attribution information is rendered to the screen using techniques described in previous sample projects.
 
-[[File:Sample8_Figure1.jpg|Figure 1]]
+![Figure 1](http://wiki.ultraviolet.tl/images/Sample8_Figure1.jpg)
