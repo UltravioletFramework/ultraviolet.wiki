@@ -2,7 +2,7 @@
 
 A _binding expression_ is used in a UVML view definition to bind the value of a dependency property to some data source - generally speaking, either a property on the view model, or a property on another element within the same view. 
 
-Binding expressions can be identified by the fact that they are surrounded by `&#123;&#123;double curly braces&#125;&#125;`. Consider the following element definitions:
+Binding expressions can be identified by the fact that they are surrounded by ``{{double curly braces}}``. Consider the following element definitions:
 
 ```xml
 <Button Content="Foo"/>
