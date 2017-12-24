@@ -17,9 +17,9 @@ The method's parameters are, in order:
 
 1. The name of the routed event, in this case "Foo."
 2. The event's routing strategy. This determines how the event is propagated through the visual tree of elements.
-  1. `RoutingStrategy.Bubble` starts at the source element and "bubbles" upwards through the tree, moving to the source's parent, and then to the parent's parent, and so on, until it reaches the layout root.
-  2. `RoutingStrategy.Direct` causes the event to only be raised against the source element.
-  3. `RoutingStrategy.Tunnel` starts at the layout root and "tunnels" down to the source element. This is used primarily for events which allow ancestor elements to their descendants' preview input events.
+  * `RoutingStrategy.Bubble` starts at the source element and "bubbles" upwards through the tree, moving to the source's parent, and then to the parent's parent, and so on, until it reaches the layout root.
+  * `RoutingStrategy.Direct` causes the event to only be raised against the source element.
+  * `RoutingStrategy.Tunnel` starts at the layout root and "tunnels" down to the source element. This is used primarily for events which allow ancestor elements to their descendants' preview input events.
 3. The type of delegate which handles the event. In this case it's `UpfRoutedEventHandler`. You can define custom handler types, but they must satisfy the following conditions:
   * The handler must have a return type of `void`.
   * The handler's first parameter must be an instance of `DependencyObject`. This parameter represents the element which is currently processing the event (_not_ the source element).
