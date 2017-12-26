@@ -1,8 +1,7 @@
 This page outlines some of the high-level concepts and abstractions found in the Ultraviolet Framework.
 
 ## The Ultraviolet Context
-
-An Ultraviolet context represents a particular instance of the Ultraviolet Framework and all of its [subsystems](#Ultraviolet Subsystems).
+An Ultraviolet context represents a particular instance of the Ultraviolet Framework and all of its [subsystems](#Ultraviolet-Subsystems).
 
 Only one Ultraviolet context may exist in a process at any given time. However, it is possible to create a context, destroy it, and then create a second context. Doing so will invalidate any existing resources associated with the original context; attempting to use a resource after its context has been destroyed will result in undefined behavior.
 
