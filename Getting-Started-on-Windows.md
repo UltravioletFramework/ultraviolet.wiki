@@ -22,7 +22,7 @@ With your project configured, the next thing you'll need to do is retrieve the U
 
 In the Solution Explorer window, right-click on the __References__ node beneath your project and select __Manage NuGet Packages__. This will open the NuGet Package Manager window. Click the __Browse__ tab and search for __Ultraviolet__. This will return a list of all of the Ultraviolet Framework's official NuGet packages. There's one for every Ultraviolet assembly, and in some cases it may be useful to pick and choose just the ones you want. For the purposes of this guide, though, we're going to go with the simplest solution.
 
-![Manage NuGet Packages dialog](https://ultraviolet.tl/s/gettingStartedWin3.png)
+![Manage NuGet Packages dialog](https://ultraviolet.tl/s/gettingStartedWin4.png)
 
 Look through the search results until you find a package called __Ultraviolet.Game.Desktop__. This package contains a complete skeleton of a working Ultraviolet Framework project. Adding it to your project will automatically pull in all of the required libraries, and it will also inject two code files into your project: a new __Program.cs__ file (which will replace the one which already exists), and a file called __Game.cs__.
 
