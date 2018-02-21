@@ -1,4 +1,3 @@
-# Getting Started with Ultraviolet (Windows)
 This guide assumes that you will be writing code using Visual Studio 2017. You can acquire Visual Studio 2017 Community Edition for free from Microsoft at [https://www.visualstudio.com](https://www.visualstudio.com).
 
 ## Creating a New Project
