@@ -10,6 +10,10 @@ On the final pane, enter a name for your project and solution, then click __Crea
 ![New Project dialog](https://ultraviolet.tl/s/gettingStartedMac1_2.png)
 
 ## Configuring the Project
+The first thing you'll want to do after creating your project is make sure that it's using the Xamarin.Mac Full Framework. You can do this by right clicking on your project in Visual Studio and selecting __Options__ from the context menu, then selecting __Build > General__ from the list on the left side of the Project Options dialog. Select the Xamarin.Mac Full target framework and click __OK__ to confirm the change.
+
+![New Project dialog](https://ultraviolet.tl/s/gettingStartedMac3.png)
+
 Since Ultraviolet is based on .NET Framework 4.7, you'll need to manually edit your new `*.csproj` file before your Mac application will be able to reference it. Open the project in a text editor and find the first `<PropertyGroup>` element. You'll need to add a new child to this element which specifies the target framework version, as below:
 
 ```xml
