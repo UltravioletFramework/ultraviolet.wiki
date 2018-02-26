@@ -7,7 +7,7 @@
 ### Overview
 * [[Contributing]]
 * [[Basic Concepts]]
-* [[First Look - Graphics]]
+* [[First Look: Graphics]]
 
 ### Samples
 * [[Creating an Ultraviolet Application]]
