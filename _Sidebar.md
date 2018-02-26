@@ -3,7 +3,6 @@
 ### Getting Started
 * [[Getting Started on Windows]]
 * [[Getting Started on macOS]]
-* [[Getting Started on Linux]]
 
 ### Overview
 * [[Contributing]]
