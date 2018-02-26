@@ -7,7 +7,6 @@
 ### Overview
 * [[Contributing]]
 * [[Basic Concepts in Ultraviolet]]
-* [[Matrices and Vectors]]
 
 ### Samples
 * [[Creating an Ultraviolet Application]]
