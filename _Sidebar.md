@@ -6,7 +6,7 @@
 
 ### Overview
 * [[Contributing]]
-* [[Basic Concepts in Ultraviolet]]
+* [[Basic Concepts]]
 
 ### Samples
 * [[Creating an Ultraviolet Application]]
