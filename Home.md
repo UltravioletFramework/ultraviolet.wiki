@@ -1,6 +1,6 @@
 _This wiki provides a conceptual overview of the Ultraviolet Framework._
 
-_Complete [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/v2017.12)
+_Complete [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest)
  is also available._
 
 ## What is Ultraviolet?
