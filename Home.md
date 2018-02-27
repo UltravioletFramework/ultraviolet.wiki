@@ -30,22 +30,3 @@ Do more than draw plain strings of text. Ultraviolet's text formatting engine al
 Ultraviolet's object loader allows you to easily create complicated hierarchies of objects from simple XML files. This is more than just an XML serializer—because it is integrated with Ultraviolet, it has direct knowledge of your game's content assets and object lists, making it possible to reference them in a simple, flexible, and readable way.
 
 You can get started using Ultraviolet by adding the assemblies to your project with [NuGet](https://www.nuget.org/packages?q=ultraviolet).
-
-## Known Issues
-
-* **The imported project "C:\Program Files (x86)\MSBuild\Microsoft\VisualStudio\v14.0\CodeSharing\Microsoft.CodeSharing.CSharp.targets" was not found...** 
-
-_This issue has been fixed in Visual Studio 2015 Update 1._
-
-As of version 1.3, Ultraviolet makes use of Shared Projects in order to share code between its Desktop and Android builds (and potentially a future iOS build). This error means that Visual Studio is not configured to understand this project type, and as a result, Ultraviolet will not load or compile correctly. If you encounter this error, please consult [this blog post] for potential workarounds.
-If you're using Visual Studio 2013, make sure you're using the latest update. If you continue to have issues, try installing the [Shared Project Reference Manager] extension.
-
-* **Building the Samples**
-
-If you encounter errors when attempting to build `Ultraviolet Framework Samples.sln`, make sure that you've previously built the corresponding configuration (i.e. `Debug`, `Release`, or `Signed`) of `TwistedLogik.Ultraviolet.sln`. The first sample project runs a script which copies the latest versions of the Ultraviolet assemblies from the Binaries folder to the `Ultraviolet Framework Samples\Dependencies` folder, and this script will fail if they don't exist.
-
-In general, a good first step is running `msbuild` or `xbuild` on the `Ultraviolet.proj` project file in the root directory of the repository. This will build the entire suite of assemblies appropriate for the platform on which it is being run.
-
-* **General Compatibility**
-
-Ultraviolet is still in the early stages of its development, and as such it has not yet been fully tested on a wide range of hardware. If you encounter compatibility issues on your machine, please [register an issue on GitHub](https://github.com/tlgkccampbell/ultraviolet/issues) so we can try to address it!
