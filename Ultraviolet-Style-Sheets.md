@@ -1,6 +1,4 @@
-## Overview
-
-Ultraviolet Style Sheets (UVSS) is the language used by the [[Ultraviolet Presentation Foundation]] to apply visual styles to interface elements.
+Ultraviolet Style Sheets (UVSS) is the language used by the Ultraviolet Presentation Foundation to apply visual styles to interface elements.
 
 ## Styles
 
@@ -14,70 +12,102 @@ The syntax of the UVSS language is designed to be similar to that of Cascading S
 }
 ```
 
-The above is an example of a UVSS style. The selector here, `*`, is the _universal selector_: this style will apply to all elements in the view. Within the curly braces there are two styling rules: one which will set the value of the `font` property on elements which have it, and another which will set the value of the `foreground` property. Note that only [[dependency properties|Dependency properties]] can be styled, and that we refer to them here by their _styling names_, rather than their standard names.
+The above is an example of a UVSS style. The selector here, `*`, is the _universal selector_: this style will apply to all elements in the view. Within the curly braces there are two styling rules: one which will set the value of the `font` property on elements which have it, and another which will set the value of the `foreground` property. Note that only [[dependency properties|UPF Properties and Events]] can be styled, and that we refer to them here by their _styling names_, rather than their standard names.
 
-The values specified for styling rules must be strings which can be resolved to an instance of the property type by the Nucleus object resolver. Therefore they are equivalent to the values used in the XML loaded by [[data object registries|Data object registries]]. Note in particular that resources, such as the font specified in the above example, are referenced by their name in the game's content manifest.
+The values specified for styling rules must be strings which can be resolved to an instance of the property type by the Nucleus object resolver. Therefore they are equivalent to the values used in the XML loaded by [[data object registries]]. Note in particular that resources, such as the font specified in the above example, are referenced by their name in the game's content manifest.
 
-In addition to the universal selector, there are a number of operators which can be used to target elements based on different attributes that they possess.
+In addition to the universal selector, there are a number of other selectors and operators which can be used to target elements based on different attributes that they possess.
 
-A selector beginning with no special symbol targets an element's type. As of Ultraviolet 1.3, this understands inheritance relationships, so a value of `FrameworkElement` will apply to elements of type `Button`, and so on.
+A selector beginning with no special symbol targets an element's type. The styling system understands inheritance relationships, so a value of `FrameworkElement` will apply to elements of type `Button`, and so on.
 
 ```css
-ToggleButton { /* targets all ToggleButton elements as well as all RadioButton and CheckBox elements (which inherit from ToggleButton) */ }
+ToggleButton { 
+   /* targets all ToggleButton elements... 
+    * ...INCLUDING all RadioButton and CheckBox elements (which inherit from ToggleButton) */ 
+}
 ```
 
-As of Ultraviolet 1.3, a type selector which ends with the `!` operator disregards inheritance relationships and will only match an element of the exact type specified.
+A type selector which ends with the `!` operator disregards inheritance relationships and will only match an element of the exact type specified.
 
 ```css
-ToggleButton! { /* targets all ToggleButton elements, but NOT RadioButton or CheckBox elements (which inherit from ToggleButton) */ }
+ToggleButton! { 
+   /* targets all ToggleButton elements...
+    * ...but NOT RadioButton or CheckBox elements (which inherit from ToggleButton) */ 
+}
 ```
 
 A selector beginning with the `#` symbol targets an element's name (the `Name` property of a `FrameworkElement`):
 
 ```css
-#foo { /* targets an element named "foo" */ }
+#foo { 
+   /* targets an element named "foo" */ 
+}
 ```
 
 A selector beginning with the `.` symbol targets an element's classes (the `Classes` property of a `UIElement`):
 
 ```css
-.bar { /* targets elements with the "bar" class */ }
+.bar { 
+   /* targets elements with the "bar" class */ 
+}
 ```
 
-And you can combine these operators together, just as you can in CSS:
+You can combine these selectors together, just as you can in CSS:
 
 ```css
-button#foo.bar { /* targets buttons named "foo" with class "bar" */ }
+button#foo.bar { 
+   /* targets buttons named "foo" with class "bar" */ 
+}
 ```
 
 Putting a space between the selector parts indicates an ancestor/descendant relationship:
 
 ```css
-button #foo .bar { /* targets elements with class "bar" which are descendants of elements named "foo" which are descendants of buttons */ }
+Button #foo .bar { 
+   /* targets elements with class "bar" which are... 
+    * ...descendants of elements named "foo" which are...
+    * ...descendants of Buttons */
+ }
 ```
 
 You can also use the `>` operator to require a direct parent/child relationship (following the visual tree):
 
 ```css
-button > #foo > .bar { /* targets elements with class "bar" which are the immediate visual children of elements named "foo" which are the immediate visual children of buttons */ }
+Button > #foo > .bar { 
+   /* targets elements with class "bar" which are...
+    * ...the immediate visual children of elements named "foo" which are...
+    * ...the immediate visual children of Buttons */ 
+}
 ```
 
-As of Ultraviolet 1.3, you can use the `>?` operator to require a direct parent/child relationship (following the logical tree):
+You can use the `>?` operator to require a direct parent/child relationship (following the logical tree):
 
 ```css
-button >? #foo >? .bar { /* targets elements with class "bar" which are the immediate logical children of elements named "foo" which are the immediate logical children of buttons */ }
+Button >? #foo >? .bar { 
+   /* targets elements with class "bar" which are...
+    * ...the immediate logical children of elements named "foo" which are...
+    * ...the immediate logical children of Buttons */ 
+}
 ```
 
-As of Ultraviolet 1.3, you can use the `>>` operator to require a templated parent/child relationship:
+You can use the `>>` operator to require a templated parent/child relationship:
 
 ```css
-button >> #foo >> .bar { /* targets elements with class "bar" which are the templated children of elements named "foo" which are the templated children of buttons */ }
+button >> #foo >> .bar { 
+   /* targets elements with class "bar" which are...
+    * ...the templated children of elements named "foo" which are...
+    * ...the templated children of Buttons */ 
+}
 ```
 
 Finally, you can apply one set of styling rules to multiple targets by separating selectors with commas:
 
 ```css
-button, #foo, .bar { /* targets all buttons, all elements named "foo", and all elements with the "bar" class /* }
+button, #foo, .bar { 
+   /* targets all buttons...
+    * ...AND all elements named "foo"...
+    * ...AND and all elements with the "bar" class /* 
+}
 ```
 
 ## Navigation Expressions
@@ -116,7 +146,7 @@ A storyboard is played against a particular element. It can target various desce
 }
 ```
 
-In the above code, the `optional_type` argument can be excluded, or it can be the type name of any element class, such as `button` or `checkbox` or, more broadly, `element`. The animations specified within this target will only be played against elements of the specified type. If the type is excluded, it defaults to `element`.
+In the above code, the `optional_type` argument can be excluded, or it can be the type name of any element class, such as `Button` or `CheckBox` or, more broadly, `UIElement`. The animations specified within this target will only be played against elements of the specified type. If the type is excluded, it defaults to `UIElement`.
 
 The `selector` argument is a normal UVSS selector like those described in the previous section; only elements matching this selector will be targeted.
 
@@ -137,7 +167,7 @@ Within each target is a list of animations; each animation specifies the name of
 
 The `value` specified in the keyframe can be left blank (i.e. `keyframe 0 { }`), in which case the property will animate back to its underlying, non-animated value.
 
-Here's an example of an actual storyboard defined in the default stylesheet, which is responsible for transitioning a button into its _pressed_ state:
+Here's an example of an actual storyboard defined in the default style sheet, which is responsible for transitioning a button into its _pressed_ state:
 
 ```css
 @button-to-pressed
@@ -161,19 +191,19 @@ Here's an example of an actual storyboard defined in the default stylesheet, whi
 
 Note the use of the `:storyboard-root` pseudo-selector; this selector will only target the root element to which the storyboard as a whole was applied.
 
-The primary use of storyboards is for transitions between _visual states_. Different elements can define different sets of these states, which are grouped together into _visual state groups_. The `ButtonBase` element class, for example, defines `normal`, `hover`, and `pressed` visual states, and moves between them in response to user input. You can specify that a storyboard should be played when an element transitions between states by using the `transition` keyword in a list of styling rules: 
+The primary use of storyboards is for transitions between *visual states*. Different elements can define different sets of these states, which are grouped together into *visual state groups*. The `ButtonBase` element class, for example, defines `normal`, `hover`, and `pressed` visual states, and moves between them in response to user input. You can specify that a storyboard should be played when an element transitions between states by using the `transition` keyword in a list of styling rules: 
 
 ```css
-button, repeatbutton, togglebutton
+Button!, RepeatButton!, ToggleButton!
 {
     transition (common, pressed): button-to-pressed;
 }
 ```
 
-The above specifies that the `button-to-pressed` storyboard should be played against a button whenever it moves into its `pressed` state - which is a part of the `common` visual state group - from _any other visual state within that group_. You can further restrain this by specifying that it should only run when a transition occurs between two _specific_ states:
+The above specifies that the `button-to-pressed` storyboard should be played against a button whenever it moves into its `pressed` state - which is a part of the `common` visual state group - from *any other visual state within that group*. You can further restrain this by specifying that it should only run when a transition occurs between two *specific* states:
 
 ```css
-button, repeatbutton, togglebutton
+Button!, RepeatButton!, ToggleButton!
 {
     transition (common, normal, pressed): button-normal-to-pressed;
 }
@@ -181,14 +211,14 @@ button, repeatbutton, togglebutton
 
 ## Triggers
 
-In addition to styles, UVSS can be used to create _triggers_. A trigger is a collection of actions which are performed in response to some particular event taking place.
+In addition to styles, UVSS can be used to create *triggers*. A trigger is a collection of actions which are performed in response to some particular event taking place.
 
-Currently, UPF supports two types of triggers: property triggers and event triggers. A property trigger fires whenever a specified list of dependency properties are set to a particular set of values. An event trigger fires whenever a particular routed event is raised against the target element.
+Currently, UPF supports two types of triggers: property triggers and event triggers. A property trigger fires whenever a specified list of dependency properties are set to a particular range of values. An event trigger fires whenever a particular routed event is raised against the target element.
 
 You can create a property trigger like this:
 
 ```css
-togglebutton
+ToggleButton!
 {
     trigger property checked = { false }, mouse-over = { true }
     {
@@ -202,7 +232,7 @@ This trigger will fire when every condition in its condition list is satisfied; 
 You can create an event trigger like this:
 
 ```css
-button, repeatbutton, togglebutton
+Button!, RepeatButton!, ToggleButton!
 {
     trigger event mouse.mouse-enter
     {
