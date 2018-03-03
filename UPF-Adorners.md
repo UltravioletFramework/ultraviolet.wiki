@@ -1,10 +1,8 @@
-## Overview
-
-Ultraviolet Framework 1.3 adds support for _adorners_, which are a special type of element that visually decorate other elements.
+Ultraviolet Framework 1.3 added support for _adorners_, which are a special type of element that visually decorate other elements.
 
 ## Creating an Adorner
 
-New adorners must inherit from the `Adorner` abstract class found in the `TwistedLogik.Ultraviolet.UI.Presentation.Documents` namespace. 
+New adorners must inherit from the `Adorner` abstract class found in the `Ultraviolet.Presentation.Documents` namespace. 
 
 For the most part, adorners are defined like any other UPF element, as they ultimately derive from the `FrameworkElement` class. The example below is an adorner which draws four colored boxes at the corners of the adorned element.
 
@@ -64,7 +62,3 @@ The static `GetAdornerLayer()` method defined on the `AdornerLayer` class will w
 var adornerLayer = AdornerLayer.GetAdornerLayer(btn);
 adornerLayer.Add(new ExampleBoxesAdorner(btn));
 ```
-
-## Example
-
-![Example of adorners](http://wiki.ultraviolet.tl/images/Ex_adorner.png)
