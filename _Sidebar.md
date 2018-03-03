@@ -43,7 +43,8 @@
 * [[UPF Layout]]
 * [[UPF Layout Containers]]
 * [[UPF Binding Expressions]]
-* [[UPF Properties and Events]]
+* [[UPF Dependency Properties]]
+* [[UPF Routed Events]]
 
 ### UPF in Depth
 * [[UPF Transforms and Effects]]
