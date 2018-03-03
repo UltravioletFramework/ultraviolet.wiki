@@ -1,10 +1,8 @@
-## Overview
-
-Ultraviolet Markup Language (UVML) is the XML-based markup language used to define an [[Ultraviolet Presentation Foundation]] layout.
+Ultraviolet Markup Language (UVML) is the XML-based markup language used to define an Ultraviolet Presentation Foundation layout.
 
 ## Defining a View
 
-A UPF view is defined by adding a `<View>` element to the `<UIPanelDefinition>` element which represents a particular [[screen|Managing State with UI Screens]]. This element must have an attribute called `ViewModel` which specifies the assembly-qualified type name of the view's _view model_.
+A UPF view is defined by adding a `<View>` element to the `<UIPanelDefinition>` element which represents a particular screen (see *Sample 9 - Managing State with Screens*). This element must have an attribute called `ViewModel` which, as its name implies, specifies the assembly-qualified type name of the view's *view model*.
 
 ```xml
 <?xml version="1.0" encoding="utf-8">
@@ -17,7 +15,7 @@ A UPF view is defined by adding a `<View>` element to the `<UIPanelDefinition>` 
 
 The view model is a special object to which the view's elements can _bind_ themselves. Using this functionality, they can directly call methods on the view model in response to events, and they can both read and update the values of the view model's properties.
 
-The actual _object instance_ which the screen uses as its view model must be passed to it in code. This is best done in the new `OnViewLoaded()` method which has been added to the `UIScreen` class.
+The actual _object instance_ which the screen uses as its view model must be passed to it in code. This is best done by overriding the protected `OnViewLoaded()` method which which is defined by the `UIScreen` class.
 
 ```csharp
 public class MyScreen : UIScreen
@@ -41,6 +39,8 @@ The UVML markup which defines a view's layout is added directly beneath the `<Vi
 ``` 
 
 Note that there is an implicit instance of the `Grid` layout container, the _layout root_, which always exists at the top level of the layout tree; the `Button` in this example is a child of the layout root.
+
+### Binding Properties
 
 You can set the value of any of the element's properties via an attribute:
 
@@ -76,7 +76,19 @@ This is most useful when the value of a particular property cannot be represente
 </View>
 ```
 
-## Hierarchy
+### Binding Events
+
+In addition to binding properties, you can bind events to handler methods on the view model.
+
+```xml
+<View>
+    <Button Click="HandleClick">Click me!</Button>
+</View>
+```
+
+This will cause the button to call the `HandleClick()` method whenever it processes the `Click` event. The method on the view model **must match** the signature of the routed event's handler delegate.
+
+### Hierarchy
 
 Nesting an element inside of another element makes it a child of that element.
 
@@ -103,18 +115,6 @@ Binding expressions can be used to specify the value of any dependency property.
 </View>
 ```
 
-You can construct chains of references within a binding expression, so if your view model has a property `Foo` which itself has a property `Bar`, then the binding expression `{{Foo.Bar}}` will retrieve that value.
+A binding expression can contain any valid C# code fragment. The code is scoped to your view model, so you can access properties and methods of the view model without qualification.
 
-In the event that a binding expression cannot be fully resolved, for example if one of the references along the chain is `null`, then it resolves to `default(T)`. 
-
-## Binding Events
-
-You can also bind routed events to handler methods on the view model.
-
-```xml
-<View>
-    <Button Click="HandleClick">Click me!</Button>
-</View>
-```
-
-This will cause the button to call the `HandleClick()` method whenever it processes the `Click` routed event. The method on the view model **must match** the signature of the routed event's handler delegate.
+Please see the [[UPF Binding Expressions]] article for more detail on this topic.
