@@ -1,25 +1,18 @@
-## Overview
-
-Ultraviolet Framework 1.3 adds support for the creation of modal dialog boxes.
+Ultraviolet Framework 1.3 added support for the creation of modal dialog boxes.
 
 ## Creating a Modal
 
-New modal dialogs must inherit from the `Modal` abstract class found in the `TwistedLogik.Ultraviolet.UI.Presentation` namespace. Each modal is associated with an instance of `UIScreen`; the screen's view defines the layout of the modal. The `Modal` class requires that this screen be exposed by implementing the abstract `Screen` property.
+New modal dialogs must inherit from the `Modal` abstract class found in the `Ultraviolet.Presentation` namespace. Each modal is associated with an instance of `UIScreen`; the screen's view defines the layout of the modal. The `Modal` class requires that this screen be exposed by implementing the abstract `Screen` property.
 
 ```csharp
 public partial class MyModal : Modal
 {
     public MyModal()
     {
-        screen = new MyModalScreen();
+        Screen = new MyModalScreen();
     }
 
-    public override UIScreen Screen
-    {
-        get { return screen; }
-    }
-
-    private readonly UIScreen screen;
+    public override UIScreen Screen { get; }
 }
 ```
 
@@ -37,7 +30,3 @@ Modal.ShowDialogAsync(myModalInstance).ContinueWith(result =>
 ```
 
 If you use `ShowDialog()`, no `ModalTask` is returned, and your code will not be able to respond to the modal's dialog result.
-
-## Example 
-
-![Example of modal dialogs](http://wiki.ultraviolet.tl/images/Ex_modal.gif)
