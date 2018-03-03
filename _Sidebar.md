@@ -47,7 +47,8 @@
 * [[UPF Routed Events]]
 
 ### UPF in Depth
-* [[UPF Transforms and Effects]]
+* [[UPF Transforms]]
+* [[UPF Effects]]
 * [[UPF Tool Tips]]
 * [[UPF Adorners]]
 * [[UPF Modals]]
