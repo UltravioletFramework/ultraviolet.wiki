@@ -14,6 +14,6 @@ You can **globally mute and unmute sounds** using the `AudioMuted`, `SongsMuted`
 ## Associated Resources
 This list is not exhaustive, but should be enough to get you started. Check out the [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest) for more information.
 
-The `Song` class represents streaming audio intended for use as background music. You can access basic information about the song, such as its name, duration, and metadata tags, using the the class' instance methods and properties. You can play `Song` instances using the `SongPlayer` class.
+The `Song` class represents **streaming audio intended for use as background music**. You can access basic information about the song, such as its name, duration, and metadata tags, using the the class' instance methods and properties. You can play `Song` instances using the `SongPlayer` class.
 
-The `SoundEffect` class represents short audio samples intended for use as sound effects. You can play `SoundEffect` instances in a "fire-and-forget" fashion using the class' instance methods, or you can manage their playback more precisely using the `SoundEffectPlayer` class.
+The `SoundEffect` class represents **short audio samples intended for use as sound effects**. You can play `SoundEffect` instances in a "fire-and-forget" fashion using the class' instance methods, or you can manage their playback more precisely using the `SoundEffectPlayer` class.
