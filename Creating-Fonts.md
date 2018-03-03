@@ -1,6 +1,4 @@
-## Overview
-
-Ultraviolet now has a command line utility for generating font textures and definition files, called `uvfont`. When Ultraviolet is installed on Windows, this tool can be found at `Program Files (x86)\Ultraviolet Framework\v1.3\Tools`.
+Ultraviolet provides a command line utility for generating font textures and definition files, called `uvfont`. This utility, along with Ultraviolet's other command line tools, is provided through the `Ultraviolet.Tools` NuGet package.
 
 ## The Basics
 
@@ -32,6 +30,6 @@ You can also specify a list of files which contain the source text:
 
 The generated font will contain all of the glyphs necessary to render the text in the specified files. 
 
-If any of the files specified by `-sourcefile` are Nucleus localization databases, `uvfont` will automatically pull out only the string variants contained therein, ignoring the XML markup around them. You can control which culture's strings are read by this process with the `-sourceculture` parameter:
+If any of the files specified by `-sourcefile` are Ultraviolet localization databases, `uvfont` will automatically pull out only the string variants contained therein, ignoring the XML markup around them. You can control which culture's strings are read by this process with the `-sourceculture` parameter:
 
     uvfont "Arial" -sourcefile:file1 -sourceculture:fr-FR
