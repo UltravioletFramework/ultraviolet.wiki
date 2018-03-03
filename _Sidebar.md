@@ -34,8 +34,9 @@
 * [[Custom SpriteBatch implementations]]
 * [[Glyph shaders]]
 
-### Android
-* [[Working with Ultraviolet on Android]]
+### Mobile
+* [[Ultraviolet on Android]]
+* [[Ultraviolet on iOS]]
 
 ### Ultraviolet Presentation Foundation
 * [[UPF Layout Cycle]]
