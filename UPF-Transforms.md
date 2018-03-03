@@ -1,10 +1,8 @@
-## Overview
-
 Ultraviolet Framework 1.3 added support for assigning _transforms_ to UPF elements. This allows an element's visual appearance, hit tests, and potentially its position within the layout to be modified by various linear transformations, such as scaling, translation, and rotation.
 
 ## Transform Classes
 
-Transforms are specified using a collection of classes which can be found in the `TwistedLogik.Ultraviolet.UI.Presentation.Media` namespace. At present, these are:
+Transforms are specified using a collection of classes which can be found in the `Ultraviolet.Presentation.Media` namespace. At present, these are:
 
 * `IdentityTransform`
 
@@ -20,11 +18,11 @@ Transforms are specified using a collection of classes which can be found in the
 
 *  `ScaleTransform`
 
-  Scales the element by the specified factor along its x- and y-axes.
+   Scales the element by the specified factor along its x- and y-axes.
 
 *  `SkewTransform`
 
-  Skews the element by the specified factor along its x- and y-axes.
+   Skews the element by the specified factor along its x- and y-axes.
 
 * `TranslateTransform`
 
@@ -34,13 +32,9 @@ Transforms are specified using a collection of classes which can be found in the
 
 A _render transform_ modifies an element's visual appearance and hit tests, but does not influence its position or size within the overall layout. An element's render transform is specified using the `RenderTransform` dependency property defined on `FrameworkElement`.
 
-![Render transform example](http://wiki.ultraviolet.tl/images/Ex_rendertransform.png)
-
 ## Layout Transforms
 
 A _layout transform_ works like a render transform, but it **does** affect the element's position within the layout. An element's layout transform is specified using the `LayoutTransform` dependency property defined on `FrameworkElement`.
-
-![Layout transform example](http://wiki.ultraviolet.tl/images/Ex_layouttransform.png)
 
 ## Transform Groups
 
