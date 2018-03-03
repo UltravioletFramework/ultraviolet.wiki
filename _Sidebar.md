@@ -38,12 +38,12 @@
 
 ### UPF
 * [[Getting Started with UPF]]
+* [[Ultraviolet Markup Language]]
+* [[Ultraviolet Style Sheets]]
 * [[UPF Layout]]
 * [[UPF Layout Containers]]
 * [[UPF Binding Expressions]]
 * [[UPF Properties and Events]]
-* [[Ultraviolet Markup Language]]
-* [[Ultraviolet Style Sheets]]
 
 ### UPF in Depth
 * [[UPF Transforms and Effects]]
