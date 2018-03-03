@@ -1,8 +1,8 @@
-In order to facilitate data-driven development, Ultraviolet exposes _data objects_ and _data object registries_. Data objects are loaded from XML files by a custom XML serializer, and are designed to be uniquely identifiable across all instances of the Ultraviolet Framework.
+In order to facilitate data-driven development, Ultraviolet implements _data objects_ and _data object registries_ as a means to easily load arbitrary data types from XML. Objects loaded in this fashion are uniquely identifiable across all instances of the Ultraviolet Framework.
 
-## Creating a new Data Object
+## Defining Data Object Types
 
-Data objects must derive from the `UltravioletDataObject` class found in the `Ultraviolet.Content` namespace. They must also expose a public constructor which takes two arguments: `String key` and `Guid globalID`.
+Data objects must derive from the `UltravioletDataObject` class found in the `Ultraviolet.Content` namespace. They must also expose a public constructor which takes two arguments: a string called `key` and a globally-unique identifier called `globalID`.
 
 ```csharp
 public class MyDataObject : UltravioletDataObject
@@ -31,7 +31,7 @@ public class MyDataObject : UltravioletDataObject
 }
 ```
 
-We've made our `set` accessor `protected` so that it can't be modified at runtime. The Nucleus XML serializer will still be able to set it. Setting it to `private` can cause problems when data objects inherit from one another, so it's usually best to stick to `protected`.
+We've made our `set` accessor `protected` so that it can't be modified at runtime. Ultraviolet's custom XML serializer will still be able to set it. Setting it to `private` can cause problems when data objects inherit from one another, so it's usually best to stick to `protected`.
 
 ## Data Object Registries
 
@@ -46,18 +46,11 @@ public class MyDataObjectRegistry : UltravioletDataObjectRegistry<MyDataObject>
 }
 ```
 
-This abstract class requires you to implement two properties: `ReferenceResolutionName` and `DataElementName`.
+### Reference Resolution
 
-The `ReferenceResolutionName` property identifies the registry within the reference resolution system. This is how other data objects can create references to data objects of this type.
+A registry's `ReferenceResolutionName` property uniquely identifies it within the reference resolution system. This is how other data objects can create references to data objects of this type. By default, the value of this property is the name of the data type contained by the registry, but you can override this property and specify your own value if necessary.
 
-```csharp
-public override String ReferenceResolutionName
-{
-    get { return "mydata"; }
-}
-```
-
-Consider two types of data object, `Foo` and `Bar`. Every instance of `Foo` has a reference to an object of type `Bar`. We can represent this reference as a property of type `ResolvedDataObjectReference`, and within our object definition XML files, we can set its value using a special string which queries the data object registries:
+So what do we mean when we talk about reference resolution? Consider two types of data object, `Foo` and `Bar`. Every instance of `Foo` has a reference to an object of type `Bar`. We can represent this reference as a property of type `ResolvedDataObjectReference`, and within our object definition XML files, we can set its value using a special string which queries the data object registries:
 
 ```xml
 <Foo ID="fffc6cba-94a3-4100-8355-d231439bbe1d" Key="SOME_FOO">
@@ -67,32 +60,13 @@ Consider two types of data object, `Foo` and `Bar`. Every instance of `Foo` has 
 
 In this case, the identifier immediately following the `@` symbol is the reference resolution name of the data object registry for the `Bar` type, and `SOME_BAR` is the key that identifies a particular `Bar` instance.
 
-The second property of `DataObjectRegistry` which must be implemented is `DataElementName`. This value identifies the name of the elements within the XML definition file which contain data objects that this registry can load.
+### Data Element Names
 
-```csharp
-public override String DataElementName
-{
-    get { return "MyData"; }
-}
-```
-
-In this case, the data object registry will attempt to deserialize any children of the root XML node which have the name `MyData`, i.e.
-
-```xml
-<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
-<MyDatas>
-    <MyData ID="ccef1b7f-f82e-4a42-96ed-51dedb4a6cbb" Key="EXAMPLE_1">
-        <!-- etc -->
-    <MyData>
-    <MyData ID="c289fb0f-0f7f-47d7-996e-e32f5c605e13" Key="EXAMPLE_2">
-        <!-- etc -->
-    <MyData>
-</MyDatas>
-```
+A registry's `DataElementName` property identifies the name of the elements within the XML definition file which contain data objects that this registry can load. Like the `ReferenceResolutionName` property, this property defaults to the name of the data type contained by the registry, but it can be overridden.
 
 ## Loading Data Objects
 
-Once your data objects and registries have been defined, you can load your objects from XML using the static `DataObjectRegistries` class in the `TwistedLogik.Nucleus.Data` namespace.
+Once your data objects and registries have been defined, you can load your objects from XML using the static `DataObjectRegistries` class in the `Ultraviolet.Core.Data` namespace.
 
 First, be sure to register any assemblies which have data object registry types defined within them:
 
