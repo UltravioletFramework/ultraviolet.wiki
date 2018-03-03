@@ -42,7 +42,7 @@
 * [[UPF Binding Expressions]]
 * [[UPF Properties and Events]]
 * [[Ultraviolet Markup Language]]
-* [[Ultraviolet StyleSheets]]
+* [[Ultraviolet Style Sheets]]
 
 ### UPF in Depth
 * [[UPF Transforms and Effects]]
