@@ -1,5 +1,3 @@
-## Overview
-
 Ultraviolet's default sprite batching class, `SpriteBatch`, is written to satisfy common use cases. However, it is sometimes necessary to draw sprites in a non-standard way, for example using a different vertex format. Ultraviolet exposes the `SpriteBatchBase` class to make it easier for applications to implement modified sprite batching logic without having to re-implement it entirely from scratch.
 
 ## The SpriteBatchBase Class
