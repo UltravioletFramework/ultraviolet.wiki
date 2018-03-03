@@ -20,7 +20,6 @@
 ## Advanced Topics
 
 ### Content
-* [[Content Archives]]
 * [[Content Substitution]]
 * [[Content Preprocessing]]
 * [[Content Metadata Files]]
