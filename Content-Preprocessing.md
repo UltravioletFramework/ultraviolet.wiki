@@ -1,6 +1,4 @@
-## Overview
-
-Unlike some alternative frameworks, Ultraviolet's content pipeline processes assets entirely at runtime. When dealing with large or complicated assets, this can lead to long loading times; file formats which are convenient for artists and developers may not always be the most efficient way to represent the data in question, placing an unnecessary computational burden on the game engine. To address this problem, Ultraviolet allows content files to be _preprocessed_ into a format more readily suited for quick loading.
+Unlike some alternative frameworks, Ultraviolet's content pipeline processes assets entirely at runtime. When dealing with large or complicated assets, this can lead to long loading times; file formats which are convenient for artists and developers may not always be the most efficient way to represent the data in question, placing an unnecessary computational burden on the game engine. To address this problem, Ultraviolet allows content files to be *preprocessed* into a format more readily suited for quick loading.
 
 ## Preprocessing Assets
 
