@@ -19,36 +19,33 @@
 
 ## Advanced Topics
 
-### Data
-* [[Data object registries]]
-
 ### Content
-* [[Content archives]]
-* [[Content substitution]]
-* [[Content preprocessing]]
-* [[Content metadata files]]
+* [[Content Archives]]
+* [[Content Substitution]]
+* [[Content Preprocessing]]
+* [[Content Metadata Files]]
+* [[Data Object Registries]]
 
 ### Graphics
-* [[Generating fonts]]
-* [[Custom shaders and effects]]
-* [[Custom SpriteBatch implementations]]
-* [[Glyph shaders]]
+* [[Customizing SpriteBatch]]
+* [[Creating Fonts]]
+* [[Creating Effects]]
+* [[Creating Glyph Shaders]]
 
 ### Mobile
 * [[Ultraviolet on Android]]
 * [[Ultraviolet on iOS]]
 
-### Ultraviolet Presentation Foundation
-* [[UPF Layout Cycle]]
-* [[UPF Layout Containers]]
-* [[UPF Elements]]
+### UPF
+* [[Getting Started with UPF]]
+* [[UPF Layout]]
 * [[UPF Binding Expressions]]
+* [[UPF Properties and Events]]
 * [[Ultraviolet Markup Language]]
-* [[Ultraviolet Style Sheets]]
-* [[Dependency properties]]
-* [[Routed events]]
-* [[Element transforms]]
-* [[Element effects]]
-* [[Tool tips]]
-* [[Adorners]]
-* [[Modals]]
+* [[Ultraviolet StyleSheets]]
+
+### UPF in Depth
+* [[UPF Transforms and Effects]]
+* [[UPF Tool Tips]]
+* [[UPF Adorners]]
+* [[UPF Modals]]
