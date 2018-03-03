@@ -1,5 +1,7 @@
 Ultraviolet Framework 1.3 added support for assigning visual _effects_ to elements that modify their appearance.
 
+## Effect Classes
+
 There are, at present, three build-in effect types, all of which are found in the `Ultraviolet.Presentation.Media.Effects` namespace. 
 
 * **BlurEffect**
