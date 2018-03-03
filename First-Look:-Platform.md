@@ -3,9 +3,9 @@ Ultraviolet's **Platform subsystem** is exposed through the `IUltravioletPlatfor
 
 Check out the [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest) for a complete run-down what what the `IUltravioletPlatform` interface is capable of. Here’s a brief overview of some of the important points.
 
-Information about your application's **windows** is available through the `Windows` property.
+**Information about your application's windows** is available through the `Windows` property.
 
-Information about the system's **display devices** is available through the `Displays` property.
+**Information about the system's display devices** is available through the `Displays` property.
 
 You can **access the system's clipboard** using the `Clipboard` property.
 
