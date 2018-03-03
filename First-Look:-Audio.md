@@ -1,5 +1,5 @@
 ## Subsystem Overview
-Ultraviolet’s **Graphics subsystem** is exposed through the `IUltravioletAudio` interface, which you can retrieve an instance of by calling `UltravioletContext.GetAudio()`. This interface allows you to change the state of the current audio playback device.
+Ultraviolet’s **Audio subsystem** is exposed through the `IUltravioletAudio` interface, which you can retrieve an instance of by calling `UltravioletContext.GetAudio()`. This interface allows you to change the state of the current audio playback device.
 
 Check out the [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest) for a complete run-down what what the `IUltravioletAudio` interface is capable of. Here’s a brief overview of some of the important points.
 
