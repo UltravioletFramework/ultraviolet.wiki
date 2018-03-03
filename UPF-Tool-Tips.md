@@ -1,6 +1,4 @@
-## Overview
-
-Ultraviolet Framework 1.3 has added support for tool tips. Tool tips are messages which can be attached to elements which will be displayed when the mouse cursor hovers over that element.
+Ultraviolet Framework 1.3 added support for tool tips. Tool tips are messages which can be attached to elements which will be displayed when the mouse cursor hovers over that element.
 
 ## Using Tool Tips
 
@@ -9,6 +7,8 @@ To specify the message displayed by an element's tool tip, set the value of the 
 <source lang="xml">
 <Button Content="Hello, world!" ToolTip="This is an example of a tool tip."/>
 </source>
+
+### Tool Tip Properties
 
 The `ToolTip` property on `FrameworkElement` is actually an alias for the `ToolTip` attached property defined on the static `ToolTipService` class. This class defines a number of other attached properties which can be used to modify the way that an element's tool tip is displayed. These are:
 
@@ -56,6 +56,8 @@ The `ToolTip` property on `FrameworkElement` is actually an alias for the `ToolT
 
   Specifies the tool tip's placement target. See [the reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/v1.3/html/P_TwistedLogik_Ultraviolet_UI_Presentation_Controls_Primitives_Popup_PlacementTarget.htm) for more information.
 
+### Tool Tip Events
+
 In addition, the `ToolTipService` class defines two routed events:
 
 * `ToolTipOpening`
@@ -65,7 +67,3 @@ In addition, the `ToolTipService` class defines two routed events:
 * `ToolTipClosing`
 
   Raised when a tool tip is closing for an element.
-
-## Example
-
-![Example of tool tips](http://wiki.ultraviolet.tl/images/Ex_tooltips.gif)
