@@ -14,12 +14,12 @@ You can **register all of the importers and processors in an assembly** using th
 ## Associated Resources
 This list is not exhaustive, but should be enough to get you started. Check out the [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest) for more information.
 
-The `ContentManager` class loads content assets from the file system and manages their lifetimes.
+The `ContentManager` class **loads content assets** from the file system and **manages their lifetimes**.
 
-The `ContentImporter` abstract class defines the interface for content importers. Each content importer is associated with one or more file extensions, and is capable of converting files of those types into a single intermediate representation in memory.
+The `ContentImporter` abstract class **defines the interface for content importers**. Each content importer is associated with one or more file extensions, and is capable of converting files of those types into a single intermediate representation in memory.
 
-The `ContentProcessor` abstract class defines the interface for content processors. Each content processor takes one type of intermediate representation created by a content importer as its input, and produces one type of runtime content asset as its output.
+The `ContentProcessor` abstract class **defines the interface for content processors**. Each content processor takes one type of intermediate representation created by a content importer as its input, and produces one type of runtime content asset as its output.
 
-The `ContentManifest` class represents a list of content assets which are used by your application. Using a content manifest, you can avoid littering your application with hardcoded file paths.
+The `ContentManifest` class represents a **list of content assets** which are used by your application. Using a content manifest, you can avoid littering your application with hardcoded file paths.
 
-The `AsynchronousContentLoader` class provides a simple interface for loading content assets in a background thread, which allows you to avoid stalling the rendering pipeline.
+The `AsynchronousContentLoader` class provides a simple interface for **loading content assets in a background thread**, which allows you to avoid stalling the rendering pipeline.
