@@ -12,12 +12,12 @@ You can **retrieve an object which represents a particular device** using the `G
 ## Associated Resources
 This list is not exhaustive, but should be enough to get you started. Check out the [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest) for more information.
 
-The `MouseDevice` class represents a mouse and allows you to query the state of the mouse's buttons.
+The `MouseDevice` class represents a **mouse** and allows you to query the state of the mouse's buttons.
 
-The `KeyboardDevice` class represents a keyboard and allows you to query the state of the keyboard's keys.
+The `KeyboardDevice` class represents a **keyboard** and allows you to query the state of the keyboard's keys.
 
-The `GamePadDevice` class represents a game controller and allows you to query the state of the controller's buttons and joysticks. 
+The `GamePadDevice` class represents a **game controller** and allows you to query the state of the controller's buttons and joysticks. 
 
-The `TouchDevice` class represents a touch input device, such as those found on a phone, and allows you to retrieve information about any touches or taps which may be occurring.
+The `TouchDevice` class represents a **touch input device**, such as those found on a phone, and allows you to retrieve information about any touches or taps which may be occurring.
 
-The `InputAction` and `InputActionCollection` classes allow you to specify a set of game-specific actions (such as "move forward," "use weapon," "open door," etc.) which are associated with a particular set of input bindings.
+The `InputAction` and `InputActionCollection` classes allow you to specify a set of **game-specific actions** (such as "move forward," "use weapon," "open door," etc.) which are associated with a particular set of **input bindings**.
