@@ -1,10 +1,8 @@
-## Overview
-
 In order to facilitate data-driven development, Ultraviolet exposes _data objects_ and _data object registries_. Data objects are loaded from XML files by a custom XML serializer, and are designed to be uniquely identifiable across all instances of the Ultraviolet Framework.
 
 ## Creating a new Data Object
 
-Data objects must derive from the `UltravioletDataObject` class found in the `TwistedLogik.Ultraviolet.Content` namespace. They must also expose a public constructor which takes two arguments: `String key` and `Guid globalID`.
+Data objects must derive from the `UltravioletDataObject` class found in the `Ultraviolet.Content` namespace. They must also expose a public constructor which takes two arguments: `String key` and `Guid globalID`.
 
 ```csharp
 public class MyDataObject : UltravioletDataObject
@@ -21,7 +19,7 @@ A data object's _key_ is a human-friendly name which must be unique within the c
 
 In addition to these two pieces of information, once a data object has been loaded into an Ultraviolet process, it gains a _local identifier_. This value is a 16-bit integer which identifies the data object within the registry which loaded it. The local identifier which is assigned to a data object is just an index into the data registry's internal storage; so long as a data object registry loads the same list of objects in the same order, they will be given the same local identifiers across instances of the application.
 
-Nucleus' XML serializer can handle objects containing most kinds of data, including complex type hierarchies. For this example, we'll just add a simple `String` property to our object, called `Test`.
+Ultraviolet' XML serializer can handle objects containing most kinds of data, including complex type hierarchies. For this example, we'll just add a simple `String` property to our object, called `Test`.
 
 ```csharp
 public class MyDataObject : UltravioletDataObject
@@ -39,7 +37,7 @@ We've made our `set` accessor `protected` so that it can't be modified at runtim
 
 All data objects must be loaded through an associated data object registry. Each type of data object should have exactly one registry.
 
-To define a registry for a new type of data object, inherit from the `UltravioletDataObjectRegistry` class in the `TwistedLogik.Ultraviolet.Content` namespace.
+To define a registry for a new type of data object, inherit from the `UltravioletDataObjectRegistry` class in the `Ultraviolet.Content` namespace.
 
 ```csharp
 public class MyDataObjectRegistry : UltravioletDataObjectRegistry<MyDataObject>
