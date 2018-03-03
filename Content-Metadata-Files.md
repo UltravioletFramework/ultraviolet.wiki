@@ -1,6 +1,4 @@
-## Overview
-
-Ultraviolet's content importers and processors are designed to "just work" under common use cases. However, it may at times be necessary to specify custom loading parameters for specific content assets. This can be done by creating _content metadata files_ and associating them with the asset in question.
+Ultraviolet's content importers and processors are designed to "just work" under common use cases. However, it may at times be necessary to specify custom loading parameters for specific content assets. This can be done by creating *content metadata files* and associating them with the asset in question.
 
 ## Content Metadata
 
