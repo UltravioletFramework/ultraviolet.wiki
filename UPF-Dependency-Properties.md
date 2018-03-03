@@ -1,6 +1,4 @@
-## Overview
-
-_Dependency properties_ are a concept in the [[Ultraviolet Presentation Foundation]] which supplement C#'s built-in properties. A dependency property's value _depends_ (hence its name) on various external factors, rather than being provided by a backing field on the type that defines the property. 
+_Dependency properties_ are a concept in the Ultraviolet Presentation Foundation which supplement C#'s built-in properties. A dependency property's value _depends_ (hence its name) on various external factors, rather than being provided by a backing field on the type that defines the property. 
 
 ## Declaring a Dependency Property
 
@@ -16,16 +14,16 @@ public class MyElement : FrameworkElement
 
 There's a lot to unpack here:
 
-1. The `"Foo"` argument is the name of the dependency property. In C# 6 and beyond, it is probably a good idea to use `nameof(Foo)` here, where `Foo` is the C# property which exposes the dependency property (see below).
+1. The first argument is the name of the dependency property. In C# 6 and beyond, it is probably a good idea to use `nameof(Foo)` here, where `Foo` is a standard property which exposes the dependency property (see below).
 2. The `typeof(Int32)` argument specifies the dependency property's type.
 3. The `typeof(MyElement)` argument specifies the dependency property's _owner type_. This is the type which is declaring the property, in this case a custom element type called `MyElement`.
 4. The `PropertyMetadata<T>` object is used to specify the dependency property metadata, which consists of the following elements:
-  1. The property's default value, in this case `123`; if set to `null`, then `default(T)` will be used, where `T` is the dependency property's type.
-  2. The property's metadata options. In this case, we're specifying that changing the value of `Foo` on an element will invalidate that element's measurement state.
-  3. The property's change handler, which is called when the property value is changed for a particular element.
-  4. The property's value coercion callback, not shown in this example. This is a delegate which can be used to _coerce_ the dependency property's value into a particular state; for example, the `RangeBase` element uses this technique to force its `Value` property to remain within the range specified by its `Minimum` and `Maximum` properties.
+   1. The property's default value, in this case `123`; if set to `null`, then `default(T)` will be used, where `T` is the dependency property's type.
+   2. The property's metadata options. In this case, we're specifying that changing the value of `Foo` on an element will invalidate that element's measurement state.
+   3. The property's change handler, which is called when the property value is changed for a particular element.
+   4. The property's value coercion callback, not shown in this example. This is a delegate which can be used to _coerce_ the dependency property's value into a particular state; for example, the `RangeBase` element uses this technique to force its `Value` property to remain within the range specified by its `Minimum` and `Maximum` properties.
 
-Now that you have an instance of the `DependencyProperty` class, you can use that identifier to expose the dependency property on a particular object by declaring a traditional property:
+Once you have an instance of the `DependencyProperty` class, you can use that identifier to expose the dependency property on a particular object by declaring a traditional property:
 
 ```csharp
 public Int32 Foo
@@ -35,7 +33,7 @@ public Int32 Foo
 }
 ```
 
-Dependency properties can only be set on _dependency objects_; these are anything derived from the `DependencyObject` abstract class, which includes all of UPF's interface elements. This class provides the API for interacting with an object's dependency property values, including the `GetValue<T>()` and `SetValue<T>()` methods.
+Dependency properties can only be set on *dependency objects*; these are anything derived from the `DependencyObject` abstract class, which includes all of UPF's interface elements. This class defines the API for interacting with an object's dependency property values, including the `GetValue<T>()` and `SetValue<T>()` methods.
 
 Dependency properties can be referenced in UVML using the name specified in the call to `Register()`.
 
