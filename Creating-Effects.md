@@ -1,5 +1,3 @@
-## Overview
-
 Even simple programs often need to make use of a number of different shader effects. This article explains how to load OpenGL shader files into instances of Ultraviolet's `Effect` class using the OpenGL implementation of the Framework.
 
 ## Effect Files
@@ -23,6 +21,18 @@ An effect has one or more `<Technique>` elements which correspond to the values 
 A technique has one or more `<Pass>` elements which correspond to the values of the `EffectTechnique.Passes` property.
 
 A technique pass has exactly one `<VertexShader>` element, containing the relative path of the file containing the vertex shader, and exactly one `<FragmentShader>` element, containing the relative path of the file containing the fragment shader. Both of these files should contain the raw GLSL code of the shader in question.
+
+## Effect Files, Simplified
+
+For simple scenarios, you don't actually need to create an XML file at all. If your effect has a single technique with a single pass, you can just load one of the shaders directly:
+
+```csharp
+var effect = content.Load<Effect>("shader.frag");
+// or...
+var effect = content.Load<Effect>("shader.vert");
+```
+
+So long as the content manager can locate a corresponding vertex/fragment shader *with the same name as the shader being loaded*, it will automatically construct an effect from that pair of shaders.
 
 ## Effect Parameters
 
