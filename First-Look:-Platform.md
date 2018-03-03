@@ -16,14 +16,14 @@ You can **display an operating system message box** using the `ShowMessageBox()`
 ## Associated Resources
 This list is not exhaustive, but should be enough to get you started. Check out the [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest) for more information.
 
-The `IUltravioletWindow` interface represents one of your application's windows. Though most Ultraviolet applications will only have a single window, called the primary window, it is possible to create additional windows through the Platform system, or to enlist already-existing windows into the Ultraviolet context.
+The `IUltravioletWindow` interface represents **one of your application's windows**. Though most Ultraviolet applications will only have a single window, called the primary window, it is possible to create additional windows through the Platform system, or to enlist already-existing windows into the Ultraviolet context.
 
-The `IUltravioletDisplay` interface represents one of the system's display devices (in other words, monitors). You can use this interface to access information such as a display's name, bounds, rotation, scale, display mode, and pixel density.
+The `IUltravioletDisplay` interface represents **one of the system's display devices** (in other words, monitors). You can use this interface to access information such as a display's name, bounds, rotation, scale, display mode, and pixel density.
 
-The `Cursor` resource represents a cursor image. Cursors can be loaded from images using the Content subsystem, but you can also create new cursors at runtime using the `Surface2D` class.
+The `Cursor` resource represents **a cursor image**. Cursors can be loaded from images using the Content subsystem, but you can also create new cursors at runtime using the `Surface2D` class.
 
-The `FileSource` class allows you to configure Ultraviolet to load assets from somewhere other than the underlying file system, such as an archive file. This is not generally required on any of Ultraviolet's currently supported platforms, but may be useful in specific circumstances.
+The `FileSource` class allows you to **configure Ultraviolet to load assets from somewhere other than the underlying file system**, such as an archive file. This is not generally required on any of Ultraviolet's currently supported platforms, but may be useful in specific circumstances.
 
-The `FileSystemService` class contains methods for accessing the file system in a way which is compatible across all of Ultraviolet's target platforms. This will make use of the current file source, if one has been set.
+The `FileSystemService` class contains methods for **accessing the file system** in a way which is compatible across all of Ultraviolet's target platforms. This will make use of the current file source, if one has been set.
 
-The `PowerManagementService` class allows you to access the current state of the machine's battery, if it has one.
+The `PowerManagementService` class allows you to **access the current state of the machine's battery**, if it has one.
