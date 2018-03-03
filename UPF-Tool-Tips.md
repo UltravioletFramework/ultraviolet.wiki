@@ -46,15 +46,15 @@ The `ToolTip` property on `FrameworkElement` is actually an alias for the `ToolT
 
 * `Placement`
   
-  Specifies the tool tip's placement mode, which affects how it is placed relative to its target. See [the reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/v1.3/html/T_TwistedLogik_Ultraviolet_UI_Presentation_Controls_Primitives_PlacementMode.htm) for more information.
+  Specifies the tool tip's placement mode, which affects how it is placed relative to its target. See [the reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest/html/T_TwistedLogik_Ultraviolet_UI_Presentation_Controls_Primitives_PlacementMode.htm) for more information.
 
 * `PlacementRectangle`
 
-  Specifies the tool tip's placement rectangle. See [the reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/v1.3/html/P_TwistedLogik_Ultraviolet_UI_Presentation_Controls_Primitives_Popup_PlacementRectangle.htm) for more information.
+  Specifies the tool tip's placement rectangle. See [the reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest/html/P_TwistedLogik_Ultraviolet_UI_Presentation_Controls_Primitives_Popup_PlacementRectangle.htm) for more information.
 
 * `PlacementTarget`
 
-  Specifies the tool tip's placement target. See [the reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/v1.3/html/P_TwistedLogik_Ultraviolet_UI_Presentation_Controls_Primitives_Popup_PlacementTarget.htm) for more information.
+  Specifies the tool tip's placement target. See [the reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest/html/P_TwistedLogik_Ultraviolet_UI_Presentation_Controls_Primitives_Popup_PlacementTarget.htm) for more information.
 
 ### Tool Tip Events
 
