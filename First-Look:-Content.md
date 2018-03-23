@@ -1,5 +1,5 @@
 ## Subsystem Overview
-Ultraviolet’s **Graphics subsystem** is exposed through the `IUltravioletContent` interface, which you can retrieve an instance of by calling `UltravioletContext.GetContent()`. This interface allows you to change the state of the graphics device.
+Ultraviolet’s **Content subsystem** is exposed through the `IUltravioletContent` interface, which you can retrieve an instance of by calling `UltravioletContext.GetContent()`. This interface allows you to change the state of the graphics device.
 
 Check out the [reference documentation](http://uv.twistedlogik.net/ultraviolet/reference/latest) for a complete run-down what what the `IUltravioletContent` interface is capable of. Here’s a brief overview of some of the important points.
 
