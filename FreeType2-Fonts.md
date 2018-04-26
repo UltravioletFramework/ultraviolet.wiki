@@ -32,3 +32,35 @@ Generally speaking, your code should avoid direct references to either of the im
 ```
 
 All of the text rendering systems have been updated to accept `UltravioletFont` where they previously accepted `SpriteFont`, so once the font is loaded everything else should work exactly as it did before.
+
+## Asset Metadata
+The `FreeTypeFont` class supports the same set of faces as `SpriteFont` (regular, bold, italic, bold-italic), but in order to specify the complete set, you must create a [content metadata file](Content-Metadata-Files) for the asset. The primary asset is considered the "regular" face; paths to the additional faces are part of the importer data.
+
+A number of processor metadata properties can also be specified, probably the most important of which is the font size. For scalable fonts, use the `SizeInPoints` property. For fonts which contain bitmap strikes, use the `SizeInPixels` property to select the strikes for a particular pixel height.
+
+This is an example of a simple metadata file which makes use of these properties:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<AssetMetadata>
+  <Asset>Inconsolata-Regular.ttf</Asset>
+  <ImporterMetadata>
+    <BoldFace>Inconsolata-Bold.ttf</BoldFace>
+    <ItalicFace>Inconsolata-Italic.ttf</ItalicFace>
+    <BoldItalicFace>Inconsolata-BoldItalic.ttf</BoldItalicFace>
+  </ImporterMetadata>
+  <ProcessorMetadata>
+    <SizeInPoints>12</SizeInPoints>
+  </ProcessorMetadata>
+</AssetMetadata>
+```
+
+The following processor metadata properties may also be specified:
+
+* __`Scale`__ is a scaling factor which is applied to the font's strikes. This is primarily useful for fonts which only provide very large strikes, such as Google's Noto Color Emoji font. Bilinear filtering is performed on scaled strikes.
+* __`StrokeRadius`__, __`StrokeMiterLimit`__, __`StrokeLineCap`__, and __`StrokeLineJoin`__ specify that the font should be drawn with an outline and provide control over the parameters with which that outline is drawn. 
+* __`PrepopulatedGlyphs`__ allows you to specify a range of Unicode code points which should be populated on the font's texture atlases at the time that it is loaded. The default value is "ASCII", which indicates the range from 0 to 127. Otherwise, this value should be a comma-delimited string of numbers separated by a hyphen indicating the ranges to prepopulate, i.e. `0-127,200-255`.
+* __`Substitution`__ allows you to specify which character is used as a substitute for code points that do not exist in the font. If this value is not specified, the font will choose from a number of standard Unicode substitution characters, depending on what is defined in the font.
+* __`AtlasWidth`__, __`AtlasHeight`__, and __`AtlasSpacing`__ allow you to control the parameters of the texture atlases which the font creates in order to hold its glyph data.
+* __`AdjustOffsetX`__, __`AdjustOffsetY`__, __`AdjustAscender`__, __`AdjustDescender`__, __`AdjustLineSpacing`__, __`AdjustHorizontalAdvance`__, and __`AdjustVerticalAdvance`__ each apply a global adjustment to the corresponding font metric.
+* __`UseClosestPixelSize`__, when paired with __`SizeInPixels`__, will allow the font loader to choose the closest matching pixel size if the font does not define any strikes which match the specified size exactly.
