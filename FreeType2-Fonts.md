@@ -1,7 +1,7 @@
 Ultraviolet 2018.04 extends the Framework's text rendering functionality by adding support for the FreeType2 font library. This allows your application to make use of traditional vector-based font formats, such as TrueType (`.ttf`) and OpenType (`.otf`), rather than relying on manually-created bitmap font textures.
 
 ## Enabling FreeType2 Fonts
-Due to its reliance on several additional native dependencies, Ultraviolet's FreeType2 functionality is implemented as an optional plugin. This plugin is implemented by the `Ultraviolet.FreeType2` library, which is available through NuGet.
+Due to its reliance on several additional native dependencies, Ultraviolet's FreeType2 functionality is implemented as an optional plugin via the new `Ultraviolet.FreeType2` library, which is available through NuGet.
 
 Once you have added a reference to this library, configuration is simple: during context configuration, add an instance of the `Ultraviolet.FreeType2.FreeTypePlugin` class to the `Plugins` collection exposed by the `UltravioletConfiguration` object.
 
