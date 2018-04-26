@@ -3,6 +3,8 @@ Ultraviolet 2018.04 introduces explicit support for textures, surfaces, and buff
 ## Enabling sRGB Support
 To enable support for sRGB color data, set the `SrgbBuffersEnabled` property of your `UltravioletConfiguration` object to `true` during context configuration. Additional properties on the configuration object allow you to change the default behavior of the `Surface2D`, `Surface3D`, `Texture2D`, `Texture3D`, and `RenderBuffer2D` classes; setting the `SrgbDefaultForX` property to `true`, where `X` is the name of one of the aforementioned classes, will cause Ultraviolet to consider all such instances of that class to be SRGB encoded by default. 
 
+In most cases, you will probably want to turn on sRGB support and set `SrgbDefaultForTexture2D` and `SrgbDefaultForRenderBuffer2D` to `true`, while leaving the other properties alone. Almost all common image formats use sRGB encoded color, so it's important to take that into account for textures. However, anything which serves as raw data—a lookup table, a normal map, et cetera—needs to have its raw color values preserved, so sRGB encoding should _not_ be enabled for such assets.
+
 If you do not change the values of any of these properties, then Ultraviolet will continue to render everything exactly as it did in prior versions (which is to say, _incorrectly_).
 
 ## Specifying Asset Encoding
