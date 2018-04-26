@@ -26,6 +26,7 @@
 * [[Data Object Registries]]
 
 ### Graphics
+* [[sRGB Color]]
 * [[Customizing SpriteBatch]]
 * [[Creating Fonts]]
 * [[Creating Effects]]
