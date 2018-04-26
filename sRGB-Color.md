@@ -1,0 +1,11 @@
+Ultraviolet 2018.04 introduces explicit support for textures, surfaces, and buffers containing [sRGB color data](https://en.wikipedia.org/wiki/SRGB). Enabling this support, as well as properly flagging your assets to indicate whether they contain sRGB encoded data, will ensure that your application correctly blends colors during rendering. This is especially important if you are using the FreeType2 plugin for text rendering; FreeType2 fonts will not render correctly unless they are gamma corrected.
+
+## Enabling sRGB Support
+To enable support for sRGB color data, set the `SrgbBuffersEnabled` property of your `UltravioletConfiguration` object to `true` during context configuration. Additional properties on the configuration object allow you to change the default behavior of the `Surface2D`, `Surface3D`, `Texture2D`, `Texture3D`, and `RenderBuffer2D` classes; setting the `SrgbDefaultForX` property to `true`, where `X` is the name of one of the aforementioned classes, will cause Ultraviolet to consider all such instances of that class to be SRGB encoded by default. 
+
+If you do not change the values of any of these properties, then Ultraviolet will continue to render everything exactly as it did in prior versions (which is to say, _incorrectly_).
+
+## Specifying Asset Encoding
+In addition to setting the default values for each relevant class, you can also specify whether an individual asset is sRGB-encoded using [content metadata files](Content-Metadata-Files). Loaded `Surface2D`, `Surface3D`, `Texture2D`, and `Texture3D` assets will all accept a processor metadata property called `SrgbEncoded` which specifies the encoding: `true` to sRGB encoded or `false` for linearly encoded.
+
+If you are instead creating these assets programatically, all of the relevant `Create()` methods have new overloads which accept an optional parameter that specifies whether the object instance is SRGB encoded. Additionally, the `Surface2D` and `Surface3D` classes have settable `SrgbEncoded` properties; you can change their encodings at any time.
