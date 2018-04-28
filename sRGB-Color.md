@@ -7,7 +7,17 @@ In most cases, you will probably want to turn on sRGB support and set `SrgbDefau
 
 If you do not change the values of any of these properties, then Ultraviolet will continue to render everything exactly as it did in prior versions (which is to say, _incorrectly_).
 
-## Specifying Asset Encoding
 In addition to setting the default values for each relevant class, you can also specify whether an individual asset is sRGB-encoded using [content metadata files](Content-Metadata-Files). Loaded `Surface2D`, `Surface3D`, `Texture2D`, and `Texture3D` assets will all accept a processor metadata property called `SrgbEncoded` which specifies the encoding: `true` to sRGB encoded or `false` for linearly encoded.
 
 If you are instead creating these assets programatically, all of the relevant `Create()` methods have new overloads which accept an optional parameter that specifies whether the object instance is SRGB encoded. Additionally, the `Surface2D` and `Surface3D` classes have settable `SrgbEncoded` properties; you can change their encodings at any time.
+
+## Using sRGB with Existing Classes
+You can determine whether the currently-set render target is sRGB encoded using the `CurrentRenderTargetIsSrgbEncoded` property which has been added to `IUltravioletGraphics`.
+
+The `SpriteBatch` class has been updated to understand when it is rendering to an sRGB encoded target; it will attempt to set the `SrgbColor` uniform of its current shader effect to `true`, and the built-in shader will automatically convert vertex colors into the linear space. 
+
+The `BasicEffect` class has been given a new property called `SrgbColor` which will tell its shader to convert its vertex colors into the linear space, but unlike `SpriteBatch` this property is not set automatically. 
+
+The `Surface2D`, `Surface3D`, `Texure2D`, `Texture3D`, and `RenderBuffer2D` classes have been given new properties called `SrgbEncoded` which specify whether sRGB encoding is enabled for that object; for surfaces, this property is settable, and hardware support for sRGB color is not required.
+
+The `RenderTarget2D` class has a new property called `HasSrgbEncodedColorBuffer` which is set to `true` if the target has an attached color buffer which uses sRGB encoding.
