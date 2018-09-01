@@ -1,13 +1,11 @@
 This guide assumes that you will be writing code using Visual Studio 2017. You can acquire Visual Studio 2017 Community Edition for free from Microsoft at [https://www.visualstudio.com](https://www.visualstudio.com).
 
 ## Creating a New Project
-First, let's create a new project. From the __FILE__ menu, select __New__ and then __Project...__ to open the New Project dialog. Choose __Console App (.NET Framework)__ from the list of project types, and make sure that you're targeting __.NET Framework 4.7__ or later using the dropdown list at the top of the window.
+First, let's create a new project. From the __FILE__ menu, select __New__ and then __Project...__ to open the New Project dialog. Choose __Console App (.NET Framework)__ from the list of project types, and make sure that you're targeting __.NET Framework 4.6.1__ or later using the dropdown list at the top of the window.
 
 Once you've selected the appropriate project type and target framework, give your project a suitable name, then click __OK__ to create it.
 
 ![New Project dialog](https://ultraviolet.tl/s/gettingStartedWin1.png)
-
-_NOTE: In a default installation of Visual Studio 2017, .NET Framework 4.7 may not be available as a target. If you find this to be the case, you can install the .NET Framework 4.7 Targeting Pack using the Visual Studio Installer application which comes with Visual Studio 2017._
 
 ## Configuring the Project
 Though we created our project as a __Console App__, we probably don't actually want to display the console when we run our game—at least, not most of the time. You can prevent the console window from being displayed by changing your project's properties.
