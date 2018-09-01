@@ -14,17 +14,6 @@ The first thing you'll want to do after creating your project is make sure that 
 
 ![New Project dialog](https://ultraviolet.tl/s/gettingStartedMac3.png)
 
-Since Ultraviolet is based on .NET Framework 4.7, you'll need to manually edit your new `*.csproj` file before your Mac application will be able to reference it. Open the project in a text editor and find the first `<PropertyGroup>` element. You'll need to add a new child to this element which specifies the target framework version, as below:
-
-```xml
-<PropertyGroup>
-    <!-- other stuff... -->
-    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
-</PropertyGroup>
-```
-
-Save the project file, then re-open it in Visual Studio for Mac.
-
 ## Setting up Ultraviolet
 With your project configured, the next thing you'll need to do is retrieve the Ultraviolet Framework assemblies and add them as references. The easiest way to do this is through NuGet.
 
