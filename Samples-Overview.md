@@ -1,4 +1,4 @@
-The Ultraviolet repository includes a number of sample projects which demonstrate various aspects of the Framework. These projects can be found in the `Samples` directory; there are Visual Studio solution files for each supported target platform.
+The Ultraviolet repository includes a number of sample projects which demonstrate various aspects of the Framework. These projects can be found in [their own GitHub repository](https://github.com/tlgkccampbell/ultraviolet-samples); there are Visual Studio solution files for each supported target platform.
 
 There are, at present, sixteen sample projects.
 
