@@ -6,6 +6,7 @@
 
 ### Overview
 * [[Contributing]]
+* [[Dependencies]]
 * [[Basic Concepts]]
 * [[First Look: Platform]]
 * [[First Look: Graphics]]
