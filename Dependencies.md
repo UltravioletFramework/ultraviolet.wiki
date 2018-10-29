@@ -14,4 +14,8 @@ Ultraviolet and its modules rely on a number of native dependencies which are de
 
 * __Ultraviolet.FreeType2__
 
-  The plugin provides support for vector fonts and complex script shaping. The core functionality is provided by `libfreetype2` 2.9, available at the [FreeType website](https://www.freetype.org/), and text shaping is provided by `libharfbuzz` 1.7.6, available at the [HarfBuzz website](https://www.freedesktop.org/wiki/Software/HarfBuzz/). FreeType2 has an additional dependency on `libpng` 1.6, which can be found on the [libpng homepage](http://www.libpng.org/pub/png/libpng.html).
+  This plugin provides support for vector fonts and complex script shaping. The core functionality is provided by `libfreetype2` 2.9, available at the [FreeType website](https://www.freetype.org/), and text shaping is provided by `libharfbuzz` 1.7.6, available at the [HarfBuzz website](https://www.freedesktop.org/wiki/Software/HarfBuzz/). FreeType2 has an additional dependency on `libpng` 1.6, which can be found on the [libpng homepage](http://www.libpng.org/pub/png/libpng.html).
+
+* __Ultraviolet.ImGuiViewProvider__
+
+  This plugin allows user interfaces to be constructed using the Dear ImGui library. The core functionality is provided by `libcimgui` 1.65.7, which is available on [GitHub](https://github.com/cimgui/cimgui).
