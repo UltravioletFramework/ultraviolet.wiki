@@ -10,9 +10,9 @@ On the final pane, enter a name for your project and solution, then click __Crea
 ![New Project dialog](https://ultraviolet.tl/s/gettingStartedMac1_2.png)
 
 ## Configuring the Project
-The first thing you'll want to do after creating your project is make sure that it's using the Xamarin.Mac Full Framework. You can do this by right clicking on your project in Visual Studio and selecting __Options__ from the context menu, then selecting __Build > General__ from the list on the left side of the Project Options dialog. Select the Xamarin.Mac Full target framework and click __OK__ to confirm the change.
+The first thing you'll want to do after creating your project is make sure that it's using the Xamarin.Mac Full Framework. You can do this by right clicking on your project in Visual Studio and selecting __Options__ from the context menu, then selecting __Build > General__ from the list on the left side of the Project Options dialog. Select the Xamarin.Mac Full target framework, making sure that it's set for compatibility with .NET Framework 4.6.1 using the dropdown menu, and click __OK__ to confirm the change.
 
-![New Project dialog](https://ultraviolet.tl/s/gettingStartedMac3.png)
+![New Project dialog](https://ultraviolet.tl/s/gettingStartedMac3_2.png)
 
 ## Setting up Ultraviolet
 With your project configured, the next thing you'll need to do is retrieve the Ultraviolet Framework assemblies and add them as references. The easiest way to do this is through NuGet.
