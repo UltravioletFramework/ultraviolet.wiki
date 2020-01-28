@@ -39,7 +39,7 @@ So long as the content manager can locate a corresponding vertex/fragment shader
 The `Effect` object creates its parameters from the uniforms exposed by its component shaders. When you set a given effect parameter, for example...
 
 ```csharp
-effect["Foo"].SetValue(bar);
+effect.Parameters["Foo"].SetValue(bar);
 ```
 
 ...any uniforms named `Foo` in any of the effect's shader programs will be set to the value `bar`. This means that any uniforms with the same name that exist within the same effect must have the same data type.
