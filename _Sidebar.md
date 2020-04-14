@@ -1,8 +1,7 @@
 ## General Topics
 
 ### Getting Started
-* [[Getting Started on Windows]]
-* [[Getting Started on macOS]]
+* [[Getting Started with .NET Core 3.1]]
 
 ### Overview
 * [[Contributing]]
