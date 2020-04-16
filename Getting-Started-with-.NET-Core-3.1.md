@@ -6,13 +6,19 @@ Ultraviolet provides `dotnet new` templates for easily creating new projects. Yo
 
 `dotnet new -i Ultraviolet.Templates`
 
-## Creating and Running a New Project
+## Creating a New Project
 
 Once the templates are installed, creating a new project is simple. Run the following command:
 
 `dotnet new uvgame -n MyProjectName --developer "My Developer Name" --application "My Application Name"`
 
-This will generate the project structure in the `MyProjectName` directory. Two projects are created: a shared project which contains your game's code, and a .NET Core 3.1 project which can be compiled into an executable. Additional projects can be created which use the same shared code in order to support additional platforms, such as Android.
+This will generate the project structure in the `MyProjectName` directory. By default, two projects are created: a shared project which contains your game's code, and a .NET Core 3.1 project which can be compiled into an executable. You can request that the template should create an additional project for Android by using the `--include-android` parameter, i.e.
+
+`dotnet new uvgame -n MyProjectName --developer "My Developer Name" --application "My Application Name" --include-android true`
+
+Compiling and running the Android project requires [Xamarin](https://dotnet.microsoft.com/apps/xamarin).
+
+## Running the Project
 
 To run the project, make sure you're in the `MyProjectName` directory which you created earlier and run the following command:
 
