@@ -18,6 +18,10 @@ This will generate the project structure in the `MyProjectName` directory. By de
 
 Compiling and running the Android project requires [Xamarin](https://dotnet.microsoft.com/apps/xamarin).
 
+If you want to set up a project using the [Ultraviolet Presentation Foundation](https://github.com/tlgkccampbell/ultraviolet/wiki/Getting-Started-with-UPF), you can use the `upfgame` template instead of the `uvgame` template, i.e.:
+
+`dotnet new upfgame -n MyProjectName --developer "My Developer Name" --application "My Application Name" --include-android true`
+
 ## Running the Project
 
 To run the project, make sure you're in the `MyProjectName` directory which you created earlier and run the following command:
