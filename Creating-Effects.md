@@ -131,6 +131,8 @@ At the beginning of each loop, the appropriate shader program is sent to the gra
 
 When Ultraviolet loads a GLSL shader file, it pre-processes the source code prior to compiling it. This allows Ultraviolet to implement a number of useful extensions to the GLSL preprocessor, most of which give Ultraviolet hints about how it should interface with the shader.
 
+To improve compatibility when shaders are shared between Ultraviolet and other engines, all of the directives listed here can be prefixed with `//` immediately before the `#` symbol, i.e. `//#include "foo"`. This will cause them to be interpreted as comments when not loaded by Ultraviolet.
+
 ### `#include "<asset>"`
 
 An `#include` directive is replaced with the contents of the file found at the specified relative asset path.
