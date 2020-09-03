@@ -126,3 +126,45 @@ foreach (var pass in effect.CurrentTechnique.Passes)
 ```
 
 At the beginning of each loop, the appropriate shader program is sent to the graphics device and any relevant uniforms are set to the correct values. All subsequent `Draw()` calls will be rendered using that shader program, until a new program is set by another call to the `Apply()` method.
+
+## GLSL Preprocessor Extensions
+
+When Ultraviolet loads a GLSL shader file, it pre-processes the source code prior to compiling it. This allows Ultraviolet to implement a number of useful extensions to the GLSL preprocessor, most of which give Ultraviolet hints about how it should interface with the shader.
+
+### `#include "<asset>"`
+
+An `#include` directive is replaced with the contents of the file found at the specified relative asset path.
+
+### `#includeres "<resource>" [entry|executing]`
+
+As above, but the directive is replaced with the contents of the specified embedded resource file. Specifying `entry` or `executing` will cause the resource to be loaded from either `Assembly.GetEntryAssembly()` or `Assembly.GetExecutingAssembly()`, with `entry` being the default.
+
+### `#ifver_x [es] "<version>" { ... }`
+
+This directive has four variants: `#ifver_lt` (less than), `#ifver_lte` (less than or equal to), `#ifver_gt` (greater than), and `#ifver_gte` (greater than or equal to). The source code inside of the curly braces will only be included in the compiled file if the current OpenGL version matches that specified by the directive. As an example, the directive `#ifver_gte "4.0" { ... }` will only include the braced code when running OpenGL 4.0 or greater.
+
+The optional `es` qualifier specifies that the code block should only be included if running OpenGL ES.
+
+### `#sampler <sampler_number> "<uniform>"`
+
+Indicates that the specified texture uniform should be bound to the sampler with the specified index.
+
+### `#extern "<extern_name>"`
+
+When a `ShaderSource` instance is processed using the static `ShaderSource.ProcessExterns()` method, all `#extern foo` declarations are expanded to `#define foo value`. The value of each extern is specified by a dictionary which is passed to the method.
+
+### `#param "<uniform>"`
+
+Provides a hint to the compiler that a uniform with the specified name must exist and must be associated with a corresponding `EffectParameter` instance. If the uniform in question does not exist, an exception will be raised at load time. This directive can be useful in debugging scenarios, as uniforms which are removed by the shader optimizer will not be invisible to Ultraviolet.
+
+### `#camera(<parameter>) "<uniform>"`
+
+Provides a hint to Ultraviolet that it should associate the specified shader uniform with a camera parameter. The default 3D rendering system can automatically populate these uniforms with values provided by the current camera object. Any string can be specified for `<parameter>`, but only Ultraviolet's built-in camera parameters can be handled automatically. These are:
+
+* `World` - The current world matrix.
+* `View` - The current view matrix.
+* `Projection` - The current projection matrix.
+* `ViewProj` - The combined world-view matrix.
+* `WorldViewProj` - The combined world-view-projection matrix.
+
+For example, the `#camera(ViewProj) "myviewproj"` specifies that the uniform called `myviewproj` should be automatically populated with the current camera's combined view-projection matrix during rendering.
