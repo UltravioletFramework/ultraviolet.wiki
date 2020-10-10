@@ -35,6 +35,7 @@
 * [[Creating Effects]]
 * [[Creating Glyph Shaders]]
 * [[FreeType2 Fonts]]
+* [[Rendering 3D Models]]
 
 ### Mobile
 * [[Ultraviolet on Android]]
