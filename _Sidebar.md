@@ -7,12 +7,12 @@
 * [[Contributing]]
 * [[Dependencies]]
 * [[Basic Concepts]]
-* [[First Look: Platform]]
-* [[First Look: Graphics]]
-* [[First Look: Audio]]
-* [[First Look: Input]]
-* [[First Look: Content]]
-* [[First Look: UI]]
+* [[First Look- Platform]]
+* [[First Look- Graphics]]
+* [[First Look- Audio]]
+* [[First Look- Input]]
+* [[First Look- Content]]
+* [[First Look- UI]]
 
 ### At a Glance
 * [[Display Modes]]
