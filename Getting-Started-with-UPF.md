@@ -1,4 +1,4 @@
-The Ultraviolet Presentation Foundation (UPF) is a _view provider_ for the [[Ultraviolet UI subsystem|First Look: UI]] which is modeled after the Windows Presentation Foundation (WPF), a popular framework from Microsoft for designing Windows applications. UPF is considered a part of the Ultraviolet Framework, but not a core component. It must therefore be explicitly added to your application and configured before it can be used.
+The Ultraviolet Presentation Foundation (UPF) is a _view provider_ for the [[Ultraviolet UI subsystem|First Look- UI]] which is modeled after the Windows Presentation Foundation (WPF), a popular framework from Microsoft for designing Windows applications. UPF is considered a part of the Ultraviolet Framework, but not a core component. It must therefore be explicitly added to your application and configured before it can be used.
 
 ## Installing UPF
 The Presentation Foundation is available on NuGet through the `Ultraviolet.Presentation` package. Installing this package will add a reference to the `Ultraviolet.Presentation.dll` assembly to your project.
