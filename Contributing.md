@@ -1,4 +1,4 @@
-The Ultraviolet Framework is primarily maintained by me, Cole Campbell, AKA [tlgkccampbell](https://github.com/tlgkccampbell) on GitHub. However, outside contributions are welcome from anyone who has an interest in submitting them. I just ask a few things of you:
+The Ultraviolet Framework was developed by Cole Campbell, AKA [tlgkccampbell](https://github.com/tlgkccampbell) on GitHub. It is now maintained by Robert Campbell, AKA [jayrulez](https://github.com/jayrulez) . However, outside contributions are welcome from anyone who has an interest in submitting them. I just ask a few things of you:
 
 1. Any code which you submit needs to be code which you own, and when you submit it you're accepting that it's going to become part of Ultraviolet and will be released under the Ultraviolet license (that is, the MIT License).
 2. If you want to make any sweeping changes or add any large pieces of new functionality, please run it by me first by opening a GitHub issue.
