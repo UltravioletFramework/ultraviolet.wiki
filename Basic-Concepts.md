@@ -41,22 +41,10 @@ Though most of Ultraviolet's codebase is shared between all of its supported pla
 
 The following shims are currently available.
 
-* `Ultraviolet.Shims.Desktop`
-
-  Supports Windows and Linux, as well as macOS when running via Mono.
-
-* `Ultraviolet.Shims.macOS`
-
-  Supports macOS when running via Xamarin.Mac.
-
 * `Ultraviolet.Shims.Android`
 
   Supports Android when running via Xamarin.Android.
 
-* `Ultraviolet.Shims.iOS`
-
-  Supports iOS when running via Xamarin.iOS. Due to platform limitations, this shim cannot be loaded dynamically.
-
 * `Ultraviolet.Shims.NETCore`
 
-  Supports .NET Core 2.0 applications.
+  Supports .NET 6 applications.
