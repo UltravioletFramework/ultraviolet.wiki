@@ -1,7 +1,7 @@
 ## General Topics
 
 ### Getting Started
-* [[Getting Started with .NET Core 3.1]]
+* [[Getting Started]]
 
 ### Overview
 * [[Contributing]]
