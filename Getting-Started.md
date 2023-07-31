@@ -10,17 +10,17 @@ Ultraviolet provides `dotnet new` templates for easily creating new projects. Yo
 
 Once the templates are installed, creating a new project is simple. Run the following command:
 
-`dotnet new uvgame -n MyProjectName --developer "My Developer Name" --application "My Application Name"`
+`dotnet new UvGame -n MyProjectName --developer "My Developer Name" --application "My Application Name"`
 
 This will generate the project structure in the `MyProjectName` directory. By default, two projects are created: a shared project which contains your game's code, and a .NET 6 project which can be compiled into an executable. You can request that the template should create an additional project for Android by using the `--include-android` parameter, i.e.
 
-`dotnet new uvgame -n MyProjectName --developer "My Developer Name" --application "My Application Name" --include-android true`
+`dotnet new UvGame -n MyProjectName --developer "My Developer Name" --application "My Application Name" --include-android true`
 
 Compiling and running the Android project requires [Xamarin](https://dotnet.microsoft.com/apps/xamarin).
 
-If you want to set up a project using the [Ultraviolet Presentation Foundation](https://github.com/UltravioletFramework/ultraviolet/wiki/Getting-Started-with-UPF), you can use the `upfgame` template instead of the `uvgame` template, i.e.:
+If you want to set up a project using the [Ultraviolet Presentation Foundation](https://github.com/UltravioletFramework/ultraviolet/wiki/Getting-Started-with-UPF), you can use the `UpfGame` template instead of the `UvGame` template, i.e.:
 
-`dotnet new upfgame -n MyProjectName --developer "My Developer Name" --application "My Application Name" --include-android true`
+`dotnet new UpfGame -n MyProjectName --developer "My Developer Name" --application "My Application Name" --include-android true`
 
 ## Running the Project
 
