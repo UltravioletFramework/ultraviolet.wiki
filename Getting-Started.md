@@ -26,6 +26,6 @@ If you want to set up a project using the [Ultraviolet Presentation Foundation](
 
 To run the project, make sure you're in the `MyProjectName` directory which you created earlier and run the following command:
 
-`dotnet run --project MyProjectName.NETCore3\MyProjectName.NETCore3.csproj`
+`dotnet run --project MyProjectName.NETCore\MyProjectName.NETCore.csproj`
 
-This will run the `MyProjectName.NETCore3` project, which should display an Ultraviolet window.
+This will run the `MyProjectName.NETCore` project, which should display an Ultraviolet window.
