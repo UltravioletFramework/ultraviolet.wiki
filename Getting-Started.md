@@ -2,9 +2,13 @@ The latest version of Ultraviolet is provided as a set of .NET Standard 2.1 libr
 
 ## Installing the `dotnet new` Templates
 
-Ultraviolet provides `dotnet new` templates for easily creating new projects. You can install these templates from NuGet using the `dotnet` command line tool:
+Ultraviolet provides `dotnet new` templates for easily creating new projects. You can install these templates from NuGet using the `dotnet` command line tool on .NET 6:
 
 `dotnet new -i Ultraviolet.Templates`
+
+If you are using .NET 7 or greater, use:
+
+`dotnet new install Ultraviolet.Templates`
 
 ## Creating a New Project
 
