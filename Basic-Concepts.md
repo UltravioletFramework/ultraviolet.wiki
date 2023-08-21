@@ -8,7 +8,7 @@ Using an Ultraviolet resource after its context has been destroyed is invalid, a
 Generally speaking, Ultraviolet resources are not instantiated using the `new` operator. Instead, each such class has a static method called `Create()` which retrieves the appropriate factory method from the current Ultraviolet context and invokes it for you. This is necessary because the classes which are exposed to your application through the `Ultraviolet` namespace are part of an **abstraction layer**; the actual implementation of each class can vary depending on a number of factors.
 
 ## Ultraviolet Subsystems
-An Ultraviolet context divides is divided into multiple **subsystems**. Each Ultraviolet subsystem represents one broad functional area of the Framework. Once the Ultraviolet context has been initialized, you can access each subsystem by calling the appropriate method on the context.
+An Ultraviolet context is divided into multiple **subsystems**. Each Ultraviolet subsystem represents one broad functional area of the Framework. Once the Ultraviolet context has been initialized, you can access each subsystem by calling the appropriate method on the context.
 
 The following is a list of all of the subsystems which are currently defined by Ultraviolet.
 
